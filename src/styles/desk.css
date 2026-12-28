@@ -1,0 +1,70 @@
+/* From 640px a sheet is a box in the middle; from 1000px today stands beside the page. */
+@media (min-width: 640px) {
+  .sheet { inset: 0; width: min(500px, calc(100vw - 40px)); height: fit-content; max-height: calc(100dvh - 48px); margin: auto; border-radius: 28px; opacity: 0; transform: translateY(14px) scale(0.98); transition: transform 260ms var(--out), opacity 200ms, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+  .sheet[open] { opacity: 1; }
+  @starting-style { .sheet[open] { opacity: 0; transform: translateY(14px) scale(0.98); } }
+  .sheet-in { max-height: calc(100dvh - 48px); }
+  .sheet-in > header::before { display: none; }
+  .sheet-in > header { padding-top: 18px; touch-action: auto; }
+  .sheet.full { width: min(580px, calc(100vw - 40px)); }
+  .sheet.full .sheet-in { height: min(780px, calc(100dvh - 48px)); }
+  .shapes { gap: 8px; }
+}
+/* Bigger than its square: the foil is roomy and the pill is what one looks for. */
+.well.mini .pill { transform: scale(1.22); }
+.pak-page { display: grid; gap: 20px; min-width: 0; }
+.pak-page .page-head span { font-weight: 550; color: var(--soft); min-width: 11rem; text-align: center; }
+.pak { display: grid; grid-template-columns: 3.6rem repeat(7, minmax(0, 1fr)); gap: 0 6px; }
+.pak-names, .pak-day { display: grid; grid-template-rows: 4.2rem repeat(var(--rows), minmax(0, 1fr)); }
+.pak-names span { align-self: center; font: 600 1.125rem / 1.3 var(--f-big); color: var(--soft); }
+.pak-day { padding: 0 6px 6px; gap: 6px; border-radius: 20px; background: linear-gradient(170deg, var(--card-lift), var(--card) 40%); color: var(--on-soft); box-shadow: 0 1px 0 rgb(255 255 255 / 0.2) inset; transition: transform 220ms var(--out), box-shadow 220ms; }
+.pak-head { display: grid; justify-items: center; align-content: center; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.pak-head b { font: 650 1.0625rem / 1.3 var(--f-big); color: var(--on); }
+.pak-day[aria-current] .pak-head { margin: 6px 0 0; border-radius: 14px; background: var(--butter); color: var(--on-butter); }
+.pak-day[aria-current] .pak-head b { color: inherit; }
+.pak-day[aria-pressed='true'] { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--butter), var(--shade); }
+/* One bubble for each part of the day, with everything it holds inside. */
+.cavity { display: grid; place-content: center; grid-template-columns: repeat(2, minmax(0, clamp(2.8rem, 3.4vw, 4.2rem))); gap: 4px; padding: 8px 5px; min-height: clamp(76px, 15.5vh, 156px); border-radius: 16px; background: var(--foil); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.65), inset 0 -6px 12px rgb(19 31 82 / 0.16); }
+.cavity[data-n='0'] { background: rgb(255 255 255 / 0.08); box-shadow: none; }
+.cavity[data-n='1'] { grid-template-columns: minmax(0, 3.4rem); }
+.cavity:is([data-n='5'], [data-n='6'], [data-n='7'], [data-n='8'], [data-n='9']) { grid-template-columns: repeat(3, minmax(0, 1.9rem)); }
+.well.mini { background: none; box-shadow: none; }
+.well.mini .in { inset: 0; }
+.well.mini .dome { display: none; }
+.well.mini .torn { inset: 0; width: 100%; height: 100%; }
+.well.mini.missed { border-radius: 50%; box-shadow: 0 0 0 2.5px var(--bad-fill); }
+.pak-page .key { margin: 0; color: var(--soft); }
+.pak-page .key i { width: 16px; height: 16px; border-radius: 50%; }
+.k-in { background: linear-gradient(140deg, #ffc2b9, #e8554a); }
+.k-out { background: var(--card-deep); box-shadow: 0 0 0 2px #c3ccdc; }
+[data-theme='dark'] .k-out { background: #050a28; }
+.k-miss { box-shadow: 0 0 0 2.5px var(--bad-fill); }
+
+@media (min-width: 1000px) {
+  .desk { display: grid; grid-template-columns: 178px minmax(340px, 392px) minmax(0, 1fr); height: 100dvh; }
+  .desk .page { max-width: none; margin: 0; width: 100%; padding: 34px 40px 48px 36px; overflow-y: auto; }
+  .desk .page > :not(.pak-page) { max-width: 760px; }
+  .side { overflow: hidden auto; padding: 34px 26px 60px; background: var(--ground-2); scrollbar-width: thin; scrollbar-color: var(--tint-2) transparent; }
+  .side .strip + .strip::before, .side .strip + .strip::after { background: var(--ground-2); }
+  .side h1 { font-size: 2.125rem; }
+  .side .people { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; }
+  .page { scrollbar-width: thin; scrollbar-color: var(--tint-2) transparent; }
+  .rail { padding: 34px 20px; background: var(--ground-2); }
+  .rail .name { font: 700 1.75rem / 1.15 var(--f-big); margin-bottom: 30px; padding-inline: 14px; color: var(--blue-ink); }
+  .tabs { position: static; max-width: none; margin: 0; display: grid; grid-template-columns: 1fr; gap: 4px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .tabs::before, .tabs::after { content: none; }
+  .sun { width: 84px; height: 84px; }
+  .sun::before { inset: -110px; }
+  .tabs a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 14px; font-size: var(--t); }
+  .tabs svg { width: 21px; height: 21px; }
+  .tabs .thumb { border-radius: 16px; background: var(--card); }
+  .tabs a[aria-current] { color: var(--on); }
+  .sync-mark { inset-inline-end: 12px; top: 50%; margin-top: -4px; }
+  .boxes { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .desk .meds { max-width: none; }
+  .settings .plain, .log .plain { max-width: 620px; }
+  .month { max-width: 620px; padding: 20px 22px; }
+  .month i { width: 40px; }
+  .toast { bottom: 28px; }
+}
+@media (min-width: 1000px) and (max-width: 1240px) { .desk { grid-template-columns: 92px 340px minmax(0, 1fr); } .rail { padding-inline: 10px; } .rail .name { font-size: 1.25rem; padding-inline: 6px; } .tabs a { display: grid; justify-items: center; gap: 2px; font-size: 0.75rem; padding: 8px 2px; } .desk .page { padding-inline: 24px; } .pak { grid-template-columns: 2.9rem repeat(7, minmax(0, 1fr)); gap: 0 4px; } .pak-day { padding-inline: 4px; } .pak-head b { font-size: 0.875rem; } }

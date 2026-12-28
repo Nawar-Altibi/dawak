@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "347816324559",
+    "project_id": "khadet-dawak",
+    "storage_bucket": "khadet-dawak.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:347816324559:android:e90ab3eb70203d9bcf76ba",
+        "android_client_info": {
+          "package_name": "com.nawaraltibi.dawak"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "347816324559-enclq22qnnm9oi979kkmgqh48sm85pb1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nawaraltibi.dawak",
+            "certificate_hash": "bc50cc060f80b3a2d3afa76851927a9d372e73d0"
+          }
+        },
+        {
+          "client_id": "347816324559-kiteif5pea0rbp0hj02kl1nrec1o4di9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9BCmBo3QNpwZql5PtMsOshaP8SHSEWNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "347816324559-kiteif5pea0rbp0hj02kl1nrec1o4di9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

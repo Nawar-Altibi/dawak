@@ -1,0 +1,8 @@
+node_modules
+dist
+.firebase
+*.tsbuildinfo
+*.log
+.env*
+dist-app
+*.apk

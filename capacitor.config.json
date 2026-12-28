@@ -1,0 +1,11 @@
+{
+  "appId": "com.nawaraltibi.dawak",
+  "appName": "خدت دواك؟",
+  "webDir": "dist-app",
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    }
+  }
+}

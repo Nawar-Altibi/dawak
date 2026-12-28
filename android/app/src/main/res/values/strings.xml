@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">خدت دواك؟</string>
+    <string name="title_activity_main">خدت دواك؟</string>
+    <string name="package_name">com.nawaraltibi.dawak</string>
+    <string name="custom_url_scheme">com.nawaraltibi.dawak</string>
+    <string name="channel_doses">مواعيد الأدوية</string>
+    <string name="channel_strong">تنبيه قوي، حتى والموبايل صامت</string>
+    <string name="channel_box">العلبة قرّبت تخلص</string>
+    <string name="hidden">وقت الدوا</string>
+    <string name="taken">خدته</string>
+    <string name="taken_all">خدتهم كلهم</string>
+    <string name="skip">تخطّي</string>
+    <string name="written">انكتبت</string>
+    <string name="skipped">تخطّيتها</string>
+    <string name="test_title">هيك بيرن التذكير</string>
+    <string name="test_body">إذا شفتني وسمعتني، كل شي تمام.</string>
+</resources>

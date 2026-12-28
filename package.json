@@ -1,0 +1,38 @@
+{
+  "name": "dawak",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:app": "tsc -b && vite build --mode app && cap sync android",
+    "preview": "vite preview --port 4341",
+    "test": "vitest run",
+    "dev:account": "vite --mode emulator --port 5699 --strictPort",
+    "emulators": "npx firebase-tools@16 emulators:start --only auth,firestore --project demo-dawak"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@fontsource-variable/beiruti": "^6.0.1",
+    "@fontsource-variable/readex-pro": "^6.0.1",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
