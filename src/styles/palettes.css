@@ -1,0 +1,62 @@
+/* Six palettes, each with its day and its night, named after things: a jar's cobalt, pistachio, mulberry, damask rose,
+   the amber of a medicine bottle, tin foil. A palette is worn by the page, and by each sample in the settings.
+   `card` is the strip, `pop` what is to be pressed, `act` words and signs that do something, `full` a day all taken, f1-f4 the foil. */
+:root, [data-palette='cobalt'] {
+  --ground: #dfece6; --ground-2: #cfe1d8; --paper: #f6fbf8; --field: #ffffff; --ink: #131f52; --soft: #46547f;
+  --card: #2138b8; --card-lift: #2d47d2; --card-deep: #14247c; --on-soft: #cdd7ff; --pop: #ffd45a; --on-pop: #17236b; --act: #2138b8; --full: #2138b8;
+  --bad: #b3261e; --bad-fill: #f0594c; --good: #1c7043; --f1: #f2f5fb; --f2: #cbd3e1; --f3: #eaeef6; --f4: #b4bed0;
+}
+[data-palette='pistachio'] {
+  --ground: #edf2d9; --ground-2: #dde7c0; --paper: #fbfcf3; --field: #ffffff; --ink: #17331f; --soft: #4a6047;
+  --card: #21603c; --card-lift: #2a7149; --card-deep: #123d26; --on-soft: #dbf3d6; --pop: #ffc49a; --on-pop: #4a2212; --act: #216038; --full: #21603c;
+  --f1: #f5f7f3; --f2: #cfd7cd; --f3: #edf1ea; --f4: #b7c2b6;
+}
+[data-palette='mulberry'] {
+  --ground: #f1e7f4; --ground-2: #e4d4ea; --paper: #fcf8fd; --field: #ffffff; --ink: #32123f; --soft: #69496f;
+  --card: #652d80; --card-lift: #783a95; --card-deep: #3a1550; --on-soft: #f0dcfa; --pop: #dcea82; --on-pop: #333a0c; --act: #652d80; --full: #652d80;
+  --f1: #f7f4fa; --f2: #d5cdde; --f3: #efeaf4; --f4: #bfb4cb;
+}
+[data-palette='rose'] {
+  --ground: #fce7e8; --ground-2: #f6d5d9; --paper: #fff8f7; --field: #ffffff; --ink: #0e353d; --soft: #3f5960;
+  --card: #125e69; --card-lift: #1a6f7b; --card-deep: #083a42; --on-soft: #d2f0f2; --pop: #ffbcc7; --on-pop: #4d1422; --act: #0f5a65; --full: #125e69;
+  --f1: #fcf3f2; --f2: #e2cecf; --f3: #f8eae9; --f4: #cdb3b6;
+}
+[data-palette='amber'] {
+  --ground: #fbefd0; --ground-2: #f4e0b2; --paper: #fffaec; --field: #ffffff; --ink: #3d1f0a; --soft: #6f4d31;
+  --card: #7c3a0e; --card-lift: #914814; --card-deep: #4c2206; --on-soft: #ffe6c8; --pop: #ffcb52; --on-pop: #45240a; --act: #83400f; --full: #7c3a0e;
+  --bad: #b0211c; --bad-fill: #ff6a5e; --f1: #fdf6e2; --f2: #e2cd9e; --f3: #f8ecca; --f4: #ccb078;
+}
+[data-palette='tin'] {
+  --ground: #e8eaef; --ground-2: #d9dde5; --paper: #f9fafc; --field: #ffffff; --ink: #1b1f2a; --soft: #4d5465;
+  --card: #2c3242; --card-lift: #3b4256; --card-deep: #131722; --on-soft: #d8deea; --pop: #93e5de; --on-pop: #0d3b3a; --act: #2f3d63; --full: #2c3242;
+}
+
+:root[data-theme='dark'], [data-theme='dark'] [data-palette='cobalt'] {
+  --ground: #0c1438; --ground-2: #16204f; --paper: #141e4c; --field: #1b2660; --ink: #eef2ff; --soft: #aeb9e2;
+  --card: #2940c0; --card-lift: #344ed4; --card-deep: #101b5e; --act: #a9baff; --full: #9aaeff;
+  --bad: #ff9d92; --good: #7fd6a4; --f1: #d8deeb; --f2: #a4afc6; --f3: #cfd6e4; --f4: #8f9bb6;
+}
+:root[data-theme='dark'][data-palette='pistachio'], [data-theme='dark'] [data-palette='pistachio'] {
+  --ground: #0c1c13; --ground-2: #15301f; --paper: #13291b; --field: #1b3726; --ink: #eef7ea; --soft: #a9c7ab;
+  --card: #22613d; --card-lift: #2b714a; --card-deep: #0b2a18; --act: #a8e0b0; --full: #6fc58b;
+  --f1: #dae0d9; --f2: #a6b3a6; --f3: #d0d8ce; --f4: #8f9f91;
+}
+:root[data-theme='dark'][data-palette='mulberry'], [data-theme='dark'] [data-palette='mulberry'] {
+  --ground: #1a0c21; --ground-2: #2c1737; --paper: #281531; --field: #361f41; --ink: #f8effb; --soft: #c9abd6;
+  --card: #703390; --card-lift: #8142a2; --card-deep: #2c0f3c; --act: #dfb6f2; --full: #d3a3ea;
+  --f1: #e0dae6; --f2: #b1a5bd; --f3: #d6cedd; --f4: #9b8da9;
+}
+:root[data-theme='dark'][data-palette='rose'], [data-theme='dark'] [data-palette='rose'] {
+  --ground: #0a1e23; --ground-2: #12333a; --paper: #102b32; --field: #183a42; --ink: #f3f8f8; --soft: #a7c4c9;
+  --card: #135c67; --card-lift: #1b6d79; --card-deep: #07292f; --act: #ffc2cc; --full: #62c0cb;
+  --f1: #e6dcdc; --f2: #bba9ab; --f3: #dccfd0; --f4: #a49092;
+}
+:root[data-theme='dark'][data-palette='amber'], [data-theme='dark'] [data-palette='amber'] {
+  --ground: #1c1007; --ground-2: #321d0d; --paper: #2b180b; --field: #3c2411; --ink: #fdf3e4; --soft: #d3b491;
+  --card: #87420f; --card-lift: #97501a; --card-deep: #331604; --act: #ffc680; --full: #ffdca0; --bad: #ff9d8c; --bad-fill: #f0594c;
+  --f1: #e8dbb9; --f2: #bda571; --f3: #ddcda3; --f4: #a48b58;
+}
+:root[data-theme='dark'][data-palette='tin'], [data-theme='dark'] [data-palette='tin'] {
+  --ground: #101218; --ground-2: #1b1e27; --paper: #1a1d25; --field: #252935; --ink: #f1f3f8; --soft: #adb4c4;
+  --card: #363d50; --card-lift: #454d63; --card-deep: #0b0d13; --act: #93e5de; --full: #a9b6d3;
+}

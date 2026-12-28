@@ -64,10 +64,10 @@ function Strip({ g, now, lead, other }: { g: Group; now: number; lead: boolean; 
       <header><h2>{PART_NAMES[g.part]}</h2><time>{clock(g.t)}</time>{note && <span className="note">{note}</span>}</header>
       <ul className="cells">{g.doses.map((d) => <Cell key={d.key} d={d} now={now} />)}</ul>
       {just ? (
-        <div className="do"><p className="btn butter told"><Check aria-hidden />{g.doses.length > 1 ? 'انأخدوا' : 'انأخد'}</p></div>
+        <div className="do"><p className="btn pop told"><Check aria-hidden />{g.doses.length > 1 ? 'انأخدوا' : 'انأخد'}</p></div>
       ) : open.length > 0 ? (
         <div className="do">
-          <button type="button" className="btn butter" onClick={() => (late ? openSheet({ type: 'late', doses: open.map(asTake) }) : take(open.map(asTake), many ? `انكتبوا: ${dosesWord(open.length)}` : `انكتبت: ${open[0].med.name}`))}>{many ? 'خدتهم كلهم' : 'خدته'}</button>
+          <button type="button" className="btn pop" onClick={() => (late ? openSheet({ type: 'late', doses: open.map(asTake) }) : take(open.map(asTake), many ? `انكتبوا: ${dosesWord(open.length)}` : `انكتبت: ${open[0].med.name}`))}>{many ? 'خدتهم كلهم' : 'خدته'}</button>
           <button type="button" className="btn ghost" onClick={() => skip(open.map(asTake), many ? 'تخطّيتهم' : `تخطّيت ${open[0].med.name}`)}>تخطّي</button>
         </div>
       ) : gone.length > 1 && (
@@ -215,7 +215,7 @@ export function Today({ day, onDay, bell, wide }: { day: ISO; onDay: (d: ISO) =>
         <MedWell med={{ form: 'capsule', c1: 'coral', c2: 'white' }} className="big" />
         <h1>{all.length ? `ما في أدوية ${toWhom(me?.name)}` : 'ضيف أول دوا'}</h1>
         <p>اسمه، شكله، وإيمتى بيتاخد. دقيقة وحدة، وبعدها بيصير يذكّرك.</p>
-        <button type="button" className="btn butter" onClick={() => openForm({})}><Plus aria-hidden />ضيف دوا</button>
+        <button type="button" className="btn pop" onClick={() => openForm({})}><Plus aria-hidden />ضيف دوا</button>
       </div>
     </div>
   );

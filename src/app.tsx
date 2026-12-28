@@ -9,6 +9,7 @@ import { Defs } from './pill';
 import { useStore } from './store';
 import { useSwipe } from './swipe';
 import { Toast, useMedia, useWide } from './ui';
+import { dress, wash } from './wash';
 import { SyncMark } from './views/account';
 import { Doctor } from './views/doctor';
 import { MedForm } from './views/form';
@@ -25,23 +26,29 @@ const TABS = [['today', 'اليوم', SquareCheckBig], ['meds', 'أدويتي', 
 const fromHash = (): Tab => { const h = location.hash.replace(/^#\/?/, ''); return h === 'doctor' ? 'doctor' : TABS.find(([t]) => t === h)?.[0] ?? 'today'; };
 
 function useLook() {
-  const { theme, text } = useStore((s) => s.settings);
+  const { theme, palette, text } = useStore((s) => s.settings);
   const night = useMedia('(prefers-color-scheme: dark)');
   const dark = theme === 'dark' || (theme === 'auto' && night);
+  const touched = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    const root = document.documentElement;
+    const f = (e: PointerEvent) => { touched.current = { x: e.clientX, y: e.clientY }; };
+    window.addEventListener('pointerdown', f, { passive: true });
+    return () => window.removeEventListener('pointerdown', f);
+  }, []);
+  useEffect(() => { document.documentElement.dataset.text = text; }, [text]);
+  useEffect(() => {
+    const { dataset } = document.documentElement;
     const to = dark ? 'dark' : 'light';
     const wear = () => {
-      root.dataset.theme = to;
-      root.dataset.text = text;
-      const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+      dress(to, palette);
+      const ground = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim();
       document.querySelector('meta[name=theme-color]')!.setAttribute('content', ground);
       barsOver(ground, ground);
     };
-    // Day turns to night in one breath, not in a flash.
-    if (root.dataset.theme && root.dataset.theme !== to && document.startViewTransition && !document.hidden && !still()) document.startViewTransition(wear);
-    else wear();
-  }, [dark, text]);
+    if ((dataset.theme === to && dataset.palette === palette) || document.hidden || still()) { wear(); return; }
+    // From under the finger, or from the middle when nobody touched anything.
+    return wash(to, palette, touched.current ?? { x: innerWidth / 2, y: innerHeight / 2 }, wear);
+  }, [dark, palette]);
 }
 
 export function App() {

@@ -15,7 +15,7 @@ export type Shared = Omit<Data, 'settings'> & { settings: Partial<Data['settings
 export const clean = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
 export function shared(d: Data | Shared): Shared {
-  const { theme: _theme, text: _text, person: _person, ...settings } = d.settings;
+  const { theme: _theme, palette: _palette, text: _text, person: _person, ...settings } = d.settings;
   return clean({ ...d, settings });
 }
 

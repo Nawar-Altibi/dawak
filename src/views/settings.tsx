@@ -1,7 +1,8 @@
 import { BellRing, CalendarPlus, Check, Download, Pencil, Plus, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { Settings as S } from '../types';
+import { PALETTES, type Settings as S } from '../types';
 import { PART_NAMES, PARTS } from '../lib/dates';
+import { knock } from '../drag';
 import { calendar } from '../lib/remind';
 import { days, medsWord, minutes, timesWord } from '../lib/words';
 import { onPhone, type Allowed } from '../native';
@@ -93,6 +94,9 @@ export function SettingsPage() {
       <section className="plain">
         <h2>الشكل</h2>
         <div className="panel lines">
+        <div className="look"><span id="palette">الألوان</span>
+          <ul className="samples" aria-labelledby="palette">{PALETTES.map(([id, name]) => <li key={id}><button type="button" aria-pressed={settings.palette === id} onClick={() => { knock(); setSettings({ palette: id }); }}><span className="sample" data-palette={id} aria-hidden><span><b /><b /><i /></span></span>{name}</button></li>)}</ul>
+        </div>
         <div className="set-line"><span>حجم الخط</span><Choice<S['text']> label="حجم الخط" value={settings.text} options={[['normal', 'عادي'], ['large', 'كبير'], ['huge', 'أكبر']]} onChange={(text) => setSettings({ text })} /></div>
         <div className="set-line"><span>النهار والليل</span><Choice<S['theme']> label="النهار والليل" value={settings.theme} options={[['auto', 'متل الجهاز'], ['light', 'فاتح'], ['dark', 'غامق']]} onChange={(theme) => setSettings({ theme })} /></div>
         <div className="set-line"><span>الأرقام</span><Choice<S['digits']> label="الأرقام" value={settings.digits} options={[['arab', '٠١٢٣'], ['latn', '0123']]} onChange={(digits) => setSettings({ digits })} /></div>

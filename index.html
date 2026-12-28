@@ -9,9 +9,10 @@
     <meta name="description" content="أدويتك بمواعيدها: شو تاخد هلق، وشو أخدت، وشو قرّب يخلص" />
     <title>خدت دواك؟</title>
     <script>
-      // Theme and letter size before the first paint, so nothing flashes or jumps.
+      // Colours and letter size before the first paint, so nothing flashes or jumps.
       var s = {}; try { s = JSON.parse(localStorage.getItem('dawak')).state.settings; } catch (e) {}
       document.documentElement.dataset.theme = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.dataset.palette = s.palette || 'cobalt';
       document.documentElement.dataset.text = s.text || 'normal';
     </script>
   </head>

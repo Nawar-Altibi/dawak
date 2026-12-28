@@ -13,7 +13,7 @@ export const newId = () => crypto.randomUUID().slice(0, 8);
 
 export const emptyData = (): Data => ({
   people: [], meds: [], log: {},
-  settings: { slots: { morning: '08:00', noon: '14:00', evening: '20:00', night: '23:00' }, again: 10, times: 3, warn: 7, digits: 'arab', theme: 'auto', text: 'normal', person: '' },
+  settings: { slots: { morning: '08:00', noon: '14:00', evening: '20:00', night: '23:00' }, again: 10, times: 3, warn: 7, digits: 'arab', theme: 'auto', palette: 'cobalt', text: 'normal', person: '' },
   started: false,
 });
 
@@ -87,7 +87,7 @@ export const useStore = create<Data & Link & Actions>()(
       setSettings: (change) => set((s) => ({ settings: { ...s.settings, ...change } })),
       replace: (data) => set(data),
       link: (owner, base, data) => set((s) => (data ? { ...data, settings: { ...s.settings, ...data.settings }, owner, base } : { owner, base })),
-      unlink: () => set((s) => ({ ...emptyData(), settings: { ...emptyData().settings, theme: s.settings.theme, text: s.settings.text }, owner: null, base: null })),
+      unlink: () => set((s) => ({ ...emptyData(), settings: { ...emptyData().settings, theme: s.settings.theme, palette: s.settings.palette, text: s.settings.text }, owner: null, base: null })),
     }),
     {
       name: KEY,

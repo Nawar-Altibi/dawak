@@ -63,6 +63,10 @@ export interface Entry { s: 't' | 'k'; at: number; n: number }
 /** Keyed `med|2026-12-27|08:00`, or `med|2026-12-27|@1766840400000` for one taken as needed. */
 export type Log = Record<string, Entry>;
 
+/** In the order they are offered; their colours are in styles/palettes.css. */
+export const PALETTES = [['cobalt', 'كوبالت'], ['pistachio', 'فستق'], ['mulberry', 'توت'], ['rose', 'ورد'], ['amber', 'عنبر'], ['tin', 'قصدير']] as const;
+export type PaletteId = (typeof PALETTES)[number][0];
+
 export interface Settings {
   slots: { morning: HM; noon: HM; evening: HM; night: HM };
   /** Minutes between two rings of an unanswered reminder, and how many times it rings again. */
@@ -73,6 +77,7 @@ export interface Settings {
   digits: 'arab' | 'latn';
   /* Below: this device alone, never sent to the account. */
   theme: 'auto' | 'light' | 'dark';
+  palette: PaletteId;
   text: 'normal' | 'large' | 'huge';
   person: string;
 }

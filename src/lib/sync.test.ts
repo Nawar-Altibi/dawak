@@ -28,7 +28,7 @@ describe('two devices', () => {
     expect(merge(box(1, 1), box(30, 5), box(20, 9)).meds[0].stock).toEqual({ have: 30, at: 5 });
   });
   it('leaves the look and the open person to each device', () => {
-    for (const k of ['theme', 'text', 'person']) expect(data().settings).not.toHaveProperty(k);
+    for (const k of ['theme', 'palette', 'text', 'person']) expect(data().settings).not.toHaveProperty(k);
   });
 });
 

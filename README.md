@@ -51,6 +51,12 @@ You take it, you press it, and it breaks through the foil. When a time of day is
 
 Every dose is a ray, and it lights up when you take it. A glance tells you how much of the day is left. The sun turns orange in the evening and becomes a moon at night.
 
+## Six palettes
+
+<img src="docs/readme/palettes.webp" width="100%" alt="Six phones side by side: cobalt, pistachio, mulberry, rose, amber and tin, some by day and some by night" />
+
+Cobalt, pistachio, mulberry, rose, amber and tin. Each one colours the card, the foil and the page together, and has its own day and night. Pick one in the settings and it spreads from under your finger.
+
 ## What it does
 
 | | |
@@ -124,9 +130,10 @@ src/
 ├─ pill.tsx     every shape of medicine, drawn in one hand
 ├─ sun.tsx      the day as rays
 ├─ glide.tsx    the marker that slides between choices, and the strip that folds
+├─ wash.ts      new colours, spreading from under the finger
 ├─ store.ts     state, saving on the device, backup
 ├─ cloud.ts     Firestore, loaded only when an account is used
-└─ styles/      cobalt, opaline and foil, light and dark; desk.css is the laptop’s layout
+└─ styles/      palettes.css holds every palette, day and night; desk.css is the laptop’s layout
 android/        Reminders.java keeps one exact alarm for the next ring and answers its buttons
 firestore.rules each save is readable and writable by its owner alone
 ```
