@@ -2,6 +2,8 @@ import { Check, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import type { Food, FormId, HM, Med, Plan, Slot } from '../types';
 import { MedWell, Well } from '../blister';
+import { UntilChip } from '../calendar';
+import { TimeField } from '../clock';
 import { knock } from '../drag';
 import { addDays, DAYS, daysBetween, PART_NAMES, PARTS, partOf, toISO, weekday } from '../lib/dates';
 import { goneBy, leftIn, planOn, twin } from '../lib/doses';
@@ -10,7 +12,7 @@ import { clean, eq } from '../lib/sync';
 import { amount, clock, dayMonth, days as daysWord, FOODS, FORMS, hours, num, planWords, toWhom, UNITS } from '../lib/words';
 import { Pill, PAINT_IDS, PAINTS } from '../pill';
 import { newId, openForm, toast, undoable, usePerson, useStore, useUi, withPlan } from '../store';
-import { Choice, Field, Sheet, Stepper, Switch, TimeField } from '../ui';
+import { Choice, Field, Sheet, Stepper, Switch } from '../ui';
 
 type Kind = Exclude<Plan['kind'], 'off'>;
 const KINDS: [Kind, string][] = [['daily', 'كل يوم'], ['days', 'أيام معيّنة'], ['every', 'كل كم يوم'], ['need', 'عند اللزوم']];
@@ -177,7 +179,7 @@ function Form({ id }: { id?: string }) {
                     <ul className="slots">
                       {plan.slots.map((s, i) => (
                         <li key={i}>
-                          <TimeField label={`وقت الجرعة ${num(i + 1)}`} value={s.t} onChange={(t) => { if (!plan.slots.some((x, j) => j !== i && x.t === t)) put({ slots: plan.slots.map((x, j) => (j === i ? { ...x, t } : x)) }); }} onDone={() => put({ slots: sortSlots(plan.slots) })} />
+                          <TimeField label={`وقت الجرعة ${num(i + 1)}`} value={s.t} onChange={(t) => { if (plan.slots.some((x) => x.t === t)) toast('هالوقت موجود من قبل'); else put({ slots: sortSlots(plan.slots.map((x, j) => (j === i ? { ...x, t } : x))) }); }} />
                           <Stepper label={`كمية جرعة ${PART_NAMES[partOf(s.t)]}`} value={s.n} step={unit.step} min={unit.step} onChange={(n) => put({ slots: plan.slots.map((x, j) => (j === i ? { ...x, n } : x)) })} say={(n) => (n === 1 ? unit.many : amount(n, m.unit))} />
                           <button type="button" className="icon-btn" aria-label={`شيل ${clock(s.t)}`} onClick={() => put({ slots: plan.slots.filter((_, j) => j !== i) })}><Trash2 aria-hidden /></button>
                         </li>
@@ -194,7 +196,7 @@ function Form({ id }: { id?: string }) {
               <fieldset><legend>لإيمتى؟</legend>
                 <div className="chips">
                   {LENGTHS.map(([n, name]) => <button key={n} type="button" aria-pressed={length === n} onClick={() => put({ until: n ? addDays(start, n - 1) : undefined })}>{name}</button>)}
-                  <label className="chip-date" data-on={(length > 0 && !LENGTHS.some(([n]) => n === length)) || undefined}>لتاريخ<input type="date" min={today} value={plan.until ?? ''} onChange={(e) => put({ until: e.target.value || undefined })} /></label>
+                  <UntilChip value={plan.until} on={length > 0 && !LENGTHS.some(([n]) => n === length)} start={start} min={today} onChange={(until) => put({ until })} />
                 </div>
                 {plan.until && <small>من {dayMonth(start)} لـ{dayMonth(plan.until)}</small>}
               </fieldset>

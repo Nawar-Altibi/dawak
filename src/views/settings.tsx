@@ -8,7 +8,8 @@ import { days, medsWord, minutes, timesWord } from '../lib/words';
 import { onPhone, type Allowed } from '../native';
 import { allowed, askPage, askPhone, pageCanRing, testPhone } from '../remind';
 import { download, downloadBackup, openSheet, readBackup, snapshot, toast, undoable, useStore } from '../store';
-import { Choice, Stepper, TimeField } from '../ui';
+import { TimeField } from '../clock';
+import { Choice, Stepper } from '../ui';
 import { AccountSection } from './account';
 
 /** What the phone lets the app do, asked again each time the person comes back from its settings. */

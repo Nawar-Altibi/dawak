@@ -4,8 +4,9 @@ import { MedWell } from '../blister';
 import { toHM, moment, toISO, addDays } from '../lib/dates';
 import { dosesOf, needOf, nextAfter, planOn, stateOf, leftIn } from '../lib/doses';
 import { amount, clock, clockLong, dayName, foodHint, hours, medsWord, num, span, UNITS } from '../lib/words';
+import { TimeField } from '../clock';
 import { openSheet, refill, skip, take, takeNeeded, toast, undoable, useStore, useUi, type Take } from '../store';
-import { Field, Sheet, Stepper, Sure, TimeField } from '../ui';
+import { Field, Sheet, Stepper, Sure } from '../ui';
 import { MedPage } from './meds';
 
 const Doc = () => <p className="advice">لا تاخد جرعتين سوا. كل دوا وإله حكم إذا تأخّر، فشوف نشرته أو اسأل الصيدلي.</p>;

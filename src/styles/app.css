@@ -89,10 +89,7 @@ em[role='alert'] { display: block; font-style: normal; color: var(--bad); font-w
 .input.big { font-size: var(--t-lg); font-weight: 550; padding-block: 10px; }
 .input:focus { outline: none; box-shadow: inset 0 0 0 2.5px var(--act); }
 textarea.input { resize: none; field-sizing: content; min-height: 5rem; display: block; }
-.input.time { position: relative; display: block; text-align: center; white-space: nowrap; }
-.input.time b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.input.time input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.input.time:focus-within { box-shadow: inset 0 0 0 2.5px var(--act); }
+.input.time { display: block; text-align: center; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
 ::placeholder { color: var(--soft); opacity: 0.75; line-height: 1.9; overflow: visible; }
 
 .choice { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 22px; background: var(--tint); }
@@ -466,11 +463,7 @@ textarea.input { resize: none; field-sizing: content; min-height: 5rem; display:
 .paints svg { width: 48%; height: 48%; stroke-width: 3.4; padding: 1px; border-radius: 50%; background: rgb(255 255 255 / 0.72); }
 .weekdays, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .weekdays button, .chips > * { min-height: 44px; padding: 5px 16px; border-radius: 999px; background: var(--tint); font-weight: 550; font-size: var(--t-sm); display: inline-flex; align-items: center; transition: background-color 160ms, color 160ms; }
-.weekdays [aria-pressed='true'], .chips [aria-pressed='true'], .chip-date[data-on] { background: var(--card); color: var(--on); }
-.chip-date { position: relative; }
-.chip-date input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
-.chip-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.chip-date:focus-within { outline: 3px solid var(--act); outline-offset: 3px; }
+.weekdays [aria-pressed='true'], .chips [aria-pressed='true'] { background: var(--card); color: var(--on); }
 .parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .parts button { display: grid; justify-items: center; padding: 10px 2px; border-radius: 16px; background: var(--tint); line-height: 1.5; font-size: var(--t-sm); color: var(--soft); transition: box-shadow 160ms; }
 .parts b { font-weight: 600; font-size: min(1em, 3.9vw + 1px); color: var(--ink); }
@@ -481,6 +474,53 @@ textarea.input { resize: none; field-sizing: content; min-height: 5rem; display:
 .recap p { color: var(--soft); font-size: var(--t-sm); }
 .foot { position: sticky; bottom: 0; z-index: 4; display: flex; gap: 8px; margin: 0 -20px; padding: 14px 20px calc(env(safe-area-inset-bottom, 0px) + 14px); background: linear-gradient(to top, var(--paper) 74%, transparent); }
 .foot .main { flex: 1; min-height: 52px; }
+
+/* ---------- the clock and the calendar ---------- */
+.popup { position: fixed; inset: 0; width: min(21rem, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); overflow: hidden auto; scrollbar-width: none; opacity: 0; transform: translateY(14px) scale(0.96); transition: transform 260ms var(--out), opacity 180ms, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+.popup[open] { opacity: 1; transform: none; }
+@starting-style { .popup[open] { opacity: 0; transform: translateY(14px) scale(0.96); } }
+.popup::backdrop { background: rgb(var(--dusk) / 0); transition: background-color 260ms, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+.popup[open]::backdrop { background: rgb(var(--dusk) / 0.5); }
+@starting-style { .popup[open]::backdrop { background: rgb(var(--dusk) / 0); } }
+.popup-in { display: grid; gap: 14px; padding: 18px 18px 16px; }
+.popup h2 { font: 600 var(--t-sm) / 1.6 var(--f); color: var(--soft); text-align: center; }
+.reads { display: grid; justify-items: center; gap: 2px; }
+.reads > div { display: flex; align-items: center; gap: 4px; font: 650 3.25rem / 1.2 var(--f-big); font-variant-numeric: tabular-nums; }
+.reads i { font-style: normal; color: var(--soft); }
+.reads button { min-width: 1.75em; padding: 2px 10px; border-radius: 18px; text-align: center; color: var(--soft); transition: background-color 180ms, color 180ms; }
+.reads button[data-on] { background: var(--tint-2); color: var(--act); }
+.reads span { font-weight: 600; color: var(--ink); }
+/* The strip's own card, cut round. */
+.dial { position: relative; overflow: clip; width: min(100%, 17rem, 46dvh); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; color: var(--on); background: linear-gradient(160deg, var(--card-lift), var(--card) 42%); box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, var(--shade); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.hand { position: absolute; inset: 0; transition: rotate 260ms var(--out); pointer-events: none; }
+.hand::before { content: ''; position: absolute; left: calc(50% - 1.5px); top: 10%; bottom: 50%; width: 3px; background: var(--pop); }
+.hand::after { content: ''; position: absolute; inset: calc(50% - 5px); border-radius: 50%; background: var(--pop); }
+.hand i { position: absolute; left: 41.5%; top: 1.5%; width: 17%; height: 17%; border-radius: 50%; background: var(--pop); }
+.hand i[data-between]::after { content: ''; position: absolute; inset: calc(50% - 3px); border-radius: 50%; background: var(--on-pop); }
+.hours { position: absolute; inset: 0; pointer-events: none; animation: face 240ms var(--out); }
+.hours span { position: absolute; translate: -50% -50%; font-weight: 550; font-size: 1.0625rem; line-height: 1; font-variant-numeric: tabular-nums; transition: color 120ms; }
+.hours span[data-on] { color: var(--on-pop); font-weight: 700; }
+@keyframes face { from { opacity: 0; transform: scale(0.9); } }
+.until { display: grid; justify-items: center; text-align: center; }
+.until b { font: 650 var(--t-xl) / 1.4 var(--f-big); color: var(--act); }
+.until span { font-weight: 600; font-size: var(--t-sm); color: var(--soft); }
+.cal { padding: 6px 10px 12px; border-radius: 22px; color: var(--on); background: linear-gradient(160deg, var(--card-lift), var(--card) 42%); box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, var(--shade); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cal header { display: flex; align-items: center; justify-content: space-between; }
+.cal .icon-btn { color: var(--on); }
+.cal ol { display: grid; grid-template: 1.75rem repeat(6, 2.5rem) / repeat(7, 1fr); align-items: center; animation: face 240ms var(--out); }
+.cal li { text-align: center; }
+.cal .dow { font-size: min(0.6875rem, 2.9vw); color: var(--on-soft); white-space: nowrap; }
+/* The days it runs, joined like a strip. */
+.cal li[data-in] { background: rgb(255 255 255 / 0.17); }
+.cal li:is([data-row='start'], [data-row='both']) { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+.cal li:is([data-row='end'], [data-row='both']) { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+.cal ol li[data-from] { border-start-start-radius: 999px; border-end-start-radius: 999px; }
+.cal ol li[data-to] { border-start-end-radius: 999px; border-end-end-radius: 999px; }
+.cal li button { display: grid; place-items: center; width: 100%; height: 2.25rem; border-radius: 999px; font-weight: 550; line-height: 1; font-variant-numeric: tabular-nums; }
+.cal li button[aria-current] { box-shadow: inset 0 0 0 1.5px var(--on-line); }
+.cal li button[aria-pressed='true'] { background: var(--pop); color: var(--on-pop); font-weight: 700; box-shadow: none; }
+.cal :focus-visible { outline-color: var(--pop); outline-offset: 1px; }
+.popup .main { flex: 1; min-height: 50px; }
 
 /* ---------- layers ---------- */
 .sheet { --kb: 0px; position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - 40px); margin: 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--paper); color: var(--ink); overflow: clip; transform: translateY(100%); transition: transform 420ms var(--drawer), translate 260ms var(--out), overlay 420ms allow-discrete, display 420ms allow-discrete; }

@@ -1,10 +1,10 @@
 import { Minus, Plus, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import type { HM, ISO } from './types';
+import type { ISO } from './types';
 import { knock, useDrag, useKeyboard } from './drag';
 import { Thumb } from './glide';
 import { toISO } from './lib/dates';
-import { clockLong, num, readNumber } from './lib/words';
+import { num, readNumber } from './lib/words';
 import { useUi } from './store';
 
 /** The time, looked at again every few seconds and whenever the app comes back. */
@@ -46,16 +46,6 @@ export function Choice<T extends string>({ value, options, onChange, label }: { 
 
 export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactNode }) {
   return <label className="field"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>;
-}
-
-/** The phone's own time picker behind our own words: «٨:٠٠ الصبح», whatever language the browser speaks. */
-export function TimeField({ value, onChange, label, onDone }: { value: HM; onChange: (t: HM) => void; label: string; onDone?: () => void }) {
-  return (
-    <span className="input time">
-      <b aria-hidden>{clockLong(value)}</b>
-      <input type="time" aria-label={label} value={value} onClick={(e) => { try { e.currentTarget.showPicker(); } catch { /* it opens by itself, or takes typing */ } }} onChange={(e) => { if (e.target.value) onChange(e.target.value); }} onBlur={onDone} />
-    </span>
-  );
 }
 
 export function Switch({ on, onChange, label, hint }: { on: boolean; onChange: (on: boolean) => void; label: string; hint?: ReactNode }) {
