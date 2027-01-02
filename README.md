@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/readme/cover.webp" alt="Dawak on a laptop and two phones, each sitting in its own bubble of a big blister strip" width="100%" />
+<img src="docs/readme/cover.webp" alt="Dawak on a laptop and two phones, over a big pill strip whose parts are the colours of morning, noon, evening and night" width="100%" />
 
 # خدت دواك؟ — Dawak
 
-### “Did you take your medicine?” The day is a blister strip. An empty bubble means taken.
+### “Did you take your medicine?” The day is one strip of pills. An empty bubble means taken.
 
-[![Live](https://img.shields.io/badge/Open_the_app-khadet--dawak.web.app-2138b8?style=for-the-badge)](https://khadet-dawak.web.app)
+[![Live](https://img.shields.io/badge/Open_the_app-khadet--dawak.web.app-5b53c0?style=for-the-badge)](https://khadet-dawak.web.app)
 
 ![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -23,12 +23,12 @@ Anyone who takes a daily medicine knows the question: did I take it, or did I on
 
 <table>
 <tr>
-<td width="38%"><img src="docs/readme/press.webp" alt="Taking three medicines at once: the pills break through the foil, three rays of the sun light up, and the strip folds away" /></td>
+<td width="38%"><img src="docs/readme/press.webp" alt="Pressing one pill, then taking the rest at once: each breaks through its foil and falls off the page, and the noon part folds so the evening can open" /></td>
 <td>
 
 ### Press the pill
 
-You take it, you press it, and it breaks through the foil. When a time of day is finished, its part of the strip folds up and makes room for the next one.
+You take it, you press it, and it breaks through the foil. When a time of day is finished, its part of the strip folds up and the next one opens.
 
 - **One press on time.** Early or late, the app asks first, because then it may be a slip
 - **Take a whole time at once,** or press the pills one by one
@@ -39,23 +39,23 @@ You take it, you press it, and it breaks through the foil. When a time of day is
 </tr>
 </table>
 
-## The sun is the day
+## The whole day is one strip
 
 <div align="center">
 
 | Morning | Evening | Night |
 |:---:|:---:|:---:|
-| <img src="docs/readme/morning.webp" width="240" alt="Morning: a yellow sun with its rays still empty" /> | <img src="docs/readme/evening.webp" width="240" alt="Evening: an orange sun, most rays lit" /> | <img src="docs/readme/night.webp" width="240" alt="Night, dark theme: a moon with one ray left" /> |
+| <img src="docs/readme/morning.webp" width="240" alt="Morning: the yellow part is open, with two pills under their bubbles; noon, evening and night are folded below" /> | <img src="docs/readme/evening.webp" width="240" alt="Evening: the coral part is open; morning and noon are folded, their foil torn" /> | <img src="docs/readme/night.webp" width="240" alt="Night, dark theme: the indigo part is open with half a tablet, the last of the day" /> |
 
 </div>
 
-Every dose is a ray, and it lights up when you take it. A glance tells you how much of the day is left. The sun turns orange in the evening and becomes a moon at night.
+The strip is torn into the times of the day. What is due is open and large; the rest is folded, with its pills small, so a glance tells you what is done and what is left. Each time has a colour of its own, and keeps it everywhere: on the strip, in the week, in the log and in the form. Every pill is drawn by its real shape and colour, with its name under it.
 
 ## Six palettes
 
-<img src="docs/readme/palettes.webp" width="100%" alt="Six phones side by side: cobalt, pistachio, mulberry, rose, amber and tin, some by day and some by night" />
+<img src="docs/readme/palettes.webp" width="100%" alt="Six phones side by side: daylight, sea, berry, calm, amber and cobalt, some by day and some by night" />
 
-Cobalt, pistachio, mulberry, rose, amber and tin. Each one colours the card, the foil and the page together, and has its own day and night. Pick one in the settings and it spreads from under your finger.
+Daylight, sea, berry, calm, amber and cobalt. Each one gives the four times of day their colours, and has its own day and night. A test measures the contrast of every text on every one of them. Pick one in the settings and it spreads from under your finger.
 
 ## What it does
 
@@ -87,7 +87,7 @@ A column for each day, a bubble for each time, and today’s strip beside it. Pr
 
 | The boxes | The month |
 |:---:|:---:|
-| <img src="docs/readme/meds.webp" width="240" alt="The list of medicines, with a bar for what is left in the box" /> | <img src="docs/readme/log.webp" width="240" alt="A month of circles, each filled as far as the day was" /> |
+| <img src="docs/readme/meds.webp" width="240" alt="The list of medicines, each with the days its box still lasts" /> | <img src="docs/readme/log.webp" width="240" alt="A month of four-petal days, one petal for each time of day, full when everything was taken" /> |
 
 <sub>Screens show sample data.</sub>
 
@@ -126,10 +126,12 @@ Google sign-in opens on the published address and in the Android app, not on loc
 src/
 ├─ lib/         doses, remind, sync, words, dates: plain functions with tests beside them
 ├─ views/       today, week, medicines, log, doctor, settings, the form and the sheets
-├─ blister.tsx  the foil, the bubble, and what happens when a pill goes through it
-├─ pill.tsx     every shape of medicine, drawn in one hand
-├─ sun.tsx      the day as rays
-├─ glide.tsx    the marker that slides between choices, and the strip that folds
+├─ strip.tsx    today as one strip: the open part, the folded ones, and how they fold
+├─ bubble.tsx   a pill under its bubble, and what happens when it goes through the foil
+├─ box.tsx      a box of pills you fill with a finger; quilt.tsx: a day as four petals
+├─ pills/       a picture of every shape in every colour; pictures.ts picks the right one
+├─ route.ts     the page is in the address, so the phone’s back button just works
+├─ motion.ts    every curve and duration, in one place
 ├─ wash.ts      new colours, spreading from under the finger
 ├─ store.ts     state, saving on the device, backup
 ├─ cloud.ts     Firestore, loaded only when an account is used

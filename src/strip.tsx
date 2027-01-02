@@ -64,14 +64,16 @@ function Shut({ g, now, first, onOpen }: { g: Group; now: number; first: boolean
 
 function Cell({ d, s, draft }: { d: Dose; s: State; draft: boolean }) {
   const words = { taken: `انأخد ${clock(toHM(new Date(d.entry?.at ?? 0)))}`, skipped: 'تخطّيته', missed: 'فاتك', late: '', now: '', later: '' }[s] || amount(d.n, d.med.unit);
-  const hint = s === 'taken' || s === 'skipped' ? '' : foodHint(d.med);
+  // Once taken, the words about food go but keep their line, so nothing jumps.
+  const food = foodHint(d.med);
+  const hint = s === 'taken' || s === 'skipped' ? '' : food;
   return (
     <li className="cell" inert={draft}>
       <button type="button" className="push" onClick={() => press(d, s)} aria-label={`${d.med.name}، ${words}${hint ? `، ${hint}` : ''}. ${s === 'taken' ? 'اضغط لتشوفها أو ترجّعها' : 'اضغط لما تاخدها'}`}>
         <Bubble id={d.key} look={lookOf(d.med, d.n)} state={looks(s)} missed={s === 'missed'} />
       </button>
       <button type="button" className="tag" aria-label={`عن ${d.med.name}`} onClick={() => openSheet({ type: 'dose', key: d.key, med: d.med.id, day: d.day, t: d.t })}>
-        <b className="h3">{d.med.name}</b><span className="s num">{words}</span>{hint && <span className="ss">{hint}</span>}
+        <b className="h3">{d.med.name}</b><span className="s num">{words}</span>{food && <span className="ss" style={hint ? undefined : { visibility: 'hidden' }}>{food}</span>}
       </button>
     </li>
   );
