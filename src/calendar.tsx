@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { ISO } from './types';
-import { knock, useDrag } from './drag';
+import { useDrag } from './drag';
 import { addDays, daysBetween, DAYS_SHORT, MONTHS, weekday } from './lib/dates';
 import { days, fullDay, num } from './lib/words';
+import { knock } from './motion';
 import { Popup } from './popup';
 
 /** The last day of a medicine, on the strip's own card: the days it runs are one band, and the last is the one to press. */
@@ -36,12 +37,12 @@ function Calendar({ value, start, min, onPick, close }: { value?: ISO; start: IS
 
   return (
     <>
-      <div className="until" aria-live="polite"><b>{last ? fullDay(last) : 'اختار يوم'}</b><span>{last ? days(daysBetween(start, last) + 1) : `من ${fullDay(start)}`}</span></div>
+      <div className="until" aria-live="polite"><b className="h2">{last ? fullDay(last) : 'اختار يوم'}</b><span>{last ? days(daysBetween(start, last) + 1) : `من ${fullDay(start)}`}</span></div>
       <div className="cal" {...drag}>
         <header>
-          <button type="button" className="icon-btn" aria-label="الشهر يلي قبله" disabled={isFirst} onClick={back}><ChevronRight aria-hidden /></button>
-          <h3>{MONTHS[+key.slice(5) - 1]} {num(+key.slice(0, 4))}</h3>
-          <button type="button" className="icon-btn" aria-label="الشهر يلي بعده" onClick={on}><ChevronLeft aria-hidden /></button>
+          <button type="button" className="round" aria-label="الشهر يلي قبله" disabled={isFirst} onClick={back}><ChevronRight aria-hidden /></button>
+          <h3 className="h3">{MONTHS[+key.slice(5) - 1]} {num(+key.slice(0, 4))}</h3>
+          <button type="button" className="round" aria-label="الشهر يلي بعده" onClick={on}><ChevronLeft aria-hidden /></button>
         </header>
         <ol key={key} ref={grid} onKeyDown={keys}>
           {[6, 0, 1, 2, 3, 4, 5].map((d) => <li key={`h${d}`} className="dow" aria-hidden>{DAYS_SHORT[d]}</li>)}
@@ -52,7 +53,7 @@ function Calendar({ value, start, min, onPick, close }: { value?: ISO; start: IS
           ))}
         </ol>
       </div>
-      <div className="row"><button type="button" className="btn quiet" onClick={close}>رجوع</button><button type="button" className="btn main" disabled={!last} onClick={() => { if (last !== value) onPick(last!); close(); }}>تمام</button></div>
+      <div className="row"><button type="button" className="btn soft" onClick={close}>رجوع</button><button type="button" className="btn main" disabled={!last} onClick={() => { if (last !== value) onPick(last!); close(); }}>تمام</button></div>
     </>
   );
 }

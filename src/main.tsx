@@ -1,6 +1,7 @@
 import '@fontsource-variable/readex-pro/index.css';
-import '@fontsource-variable/beiruti/index.css';
+import '@fontsource-variable/alexandria/index.css';
 import './styles/palettes.css';
+import './styles/base.css';
 import './styles/app.css';
 import './styles/desk.css';
 import { StrictMode } from 'react';

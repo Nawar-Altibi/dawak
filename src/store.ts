@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Data, Entry, HM, ISO, Med, Plan, Settings } from './types';
+import { paletteOf } from './types';
 import { toISO } from './lib/dates';
 import { keyOf, leftIn } from './lib/doses';
 import { clean, merge, type Shared } from './lib/sync';
@@ -13,7 +14,7 @@ export const newId = () => crypto.randomUUID().slice(0, 8);
 
 export const emptyData = (): Data => ({
   people: [], meds: [], log: {},
-  settings: { slots: { morning: '08:00', noon: '14:00', evening: '20:00', night: '23:00' }, again: 10, times: 3, warn: 7, digits: 'arab', theme: 'auto', palette: 'cobalt', text: 'normal', person: '' },
+  settings: { slots: { morning: '08:00', noon: '14:00', evening: '20:00', night: '23:00' }, again: 10, times: 3, warn: 7, digits: 'arab', theme: 'auto', palette: 'nahar', text: 'normal', person: '' },
   started: false,
 });
 
@@ -95,7 +96,7 @@ export const useStore = create<Data & Link & Actions>()(
       storage: createJSONStorage(() => safeStorage),
       merge: (saved, now) => {
         const s = saved as Partial<Data> | undefined;
-        return { ...now, ...s, settings: { ...now.settings, ...s?.settings } };
+        return { ...now, ...s, settings: { ...now.settings, ...s?.settings, palette: paletteOf(s?.settings?.palette) } };
       },
     },
   ),
@@ -158,7 +159,7 @@ export function parseData(x: unknown): Data | null {
       && Array.isArray(m.plans) && m.plans.length > 0 && m.plans.every((p) => day(p.id) && Array.isArray(p.slots) && p.slots.every((s) => time(s.t) && s.n > 0)))) return null;
     if (!Object.values(d.log).every((e) => (e.s === 't' || e.s === 'k') && typeof e.at === 'number' && typeof e.n === 'number')) return null;
     const base = emptyData();
-    return { ...base, ...d, settings: { ...base.settings, ...d.settings, slots: { ...base.settings.slots, ...d.settings?.slots } } };
+    return { ...base, ...d, settings: { ...base.settings, ...d.settings, palette: paletteOf(d.settings?.palette), slots: { ...base.settings.slots, ...d.settings?.slots } } };
   } catch {
     return null;
   }
@@ -171,21 +172,21 @@ export type SheetState =
   | { type: 'late' | 'early'; doses: Take[] }
   | { type: 'need'; med: string }
   | { type: 'stock'; med: string }
-  | { type: 'med'; id: string }
+  | { type: 'stop'; med: string }
   | { type: 'person'; id?: string };
 interface Ui {
   /** `n` tells one opening from the next. */
   sheet: (SheetState & { n: number }) | null;
-  /** The medicine being written: null when the form is closed, an id when it is one we have. */
-  form: { id?: string } | null;
+  /** The medicine as it stands in the form, for the strip beside it. It is not saved yet. */
+  draft: Med | null;
   toast: { id: number; text: string; undo?: () => void } | null;
   /** Doses pressed together, in order, so they pop one after the other. */
   burst: string[];
+  burstAt: number;
 }
-export const useUi = create<Ui>()(() => ({ sheet: null, form: null, toast: null, burst: [] }));
+export const useUi = create<Ui>()(() => ({ sheet: null, draft: null, toast: null, burst: [], burstAt: 0 }));
 let opened = 0;
 export const openSheet = (sheet: SheetState | null) => useUi.setState({ sheet: sheet && { ...sheet, n: ++opened } });
-export const openForm = (form: { id?: string } | null) => useUi.setState({ form });
 
 export function toast(text: string, undo?: () => void) {
   useUi.setState({ toast: { id: Date.now(), text, undo } });
@@ -204,7 +205,7 @@ export function undoable(text: string, change: () => void) {
 export interface Take { med: string; day: ISO; t: HM; n: number; at?: number }
 export function take(doses: Take[], text: string) {
   const now = Date.now();
-  useUi.setState({ burst: doses.map((d) => keyOf(d.med, d.day, d.t)) });
+  useUi.setState({ burst: doses.map((d) => keyOf(d.med, d.day, d.t)), burstAt: now });
   undoable(text, () => useStore.getState().mark(Object.fromEntries(doses.map((d) => [keyOf(d.med, d.day, d.t), { s: 't', at: d.at ?? now, n: d.n }]))));
 }
 export function skip(doses: Take[], text: string) {

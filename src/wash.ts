@@ -20,14 +20,14 @@ export function wash(theme: string, palette: string, at: { x: number; y: number 
   const worn = [root.dataset.theme!, root.dataset.palette!] as const;
   dress(theme, palette);
   const css = getComputedStyle(root);
-  const [ground, edge] = [css.getPropertyValue('--ground'), css.getPropertyValue('--card')];
+  const [ground, edge] = [css.getPropertyValue('--ground'), css.getPropertyValue('--n')];
   dress(...worn);
 
   const drop = document.createElement('div');
   drop.className = 'wash';
   drop.ariaHidden = 'true';
   const far = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y)) + 4;
-  // The strip's colour leads, the ground follows. Circles that grow, not a clip that opens: the clip left black squares.
+  // The colour of noon leads, the ground follows. Circles that grow, not a clip that opens: the clip left black squares.
   for (const [colour, delay] of [[edge, 0], [ground, 50]] as const) {
     const round = drop.appendChild(document.createElement('i'));
     Object.assign(round.style, { background: colour, left: `${at.x - far}px`, top: `${at.y - far}px`, width: `${far * 2}px`, height: `${far * 2}px` });

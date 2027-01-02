@@ -64,8 +64,12 @@ export interface Entry { s: 't' | 'k'; at: number; n: number }
 export type Log = Record<string, Entry>;
 
 /** In the order they are offered; their colours are in styles/palettes.css. */
-export const PALETTES = [['cobalt', 'كوبالت'], ['pistachio', 'فستق'], ['mulberry', 'توت'], ['rose', 'ورد'], ['amber', 'عنبر'], ['tin', 'قصدير']] as const;
+export const PALETTES = [['nahar', 'نهار'], ['bahr', 'بحر'], ['toot', 'توت'], ['hady', 'هادي'], ['amber', 'عنبر'], ['kobalt', 'كوبالت']] as const;
 export type PaletteId = (typeof PALETTES)[number][0];
+/** What the first version called its palettes, and the nearest one now. «cobalt» was also what nobody had chosen, so it opens on the new
+    first one; the blue card itself is `kobalt`. index.html holds the same list, for the first paint. */
+export const OLD_PALETTES: Record<string, PaletteId> = { cobalt: 'nahar', pistachio: 'bahr', mulberry: 'toot', rose: 'toot', tin: 'hady' };
+export const paletteOf = (saved: unknown): PaletteId => PALETTES.find(([id]) => id === saved)?.[0] ?? OLD_PALETTES[String(saved)] ?? 'nahar';
 
 export interface Settings {
   slots: { morning: HM; noon: HM; evening: HM; night: HM };

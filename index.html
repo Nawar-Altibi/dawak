@@ -5,14 +5,16 @@
     <link rel="icon" href="./icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#dfece6" />
+    <meta name="theme-color" content="#f6f5fc" />
     <meta name="description" content="أدويتك بمواعيدها: شو تاخد هلق، وشو أخدت، وشو قرّب يخلص" />
     <title>خدت دواك؟</title>
     <script>
       // Colours and letter size before the first paint, so nothing flashes or jumps.
       var s = {}; try { s = JSON.parse(localStorage.getItem('dawak')).state.settings; } catch (e) {}
       document.documentElement.dataset.theme = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      document.documentElement.dataset.palette = s.palette || 'cobalt';
+      // The names the first version gave its palettes: the same list is in types.ts.
+      var now = { cobalt: 'nahar', pistachio: 'bahr', mulberry: 'toot', rose: 'toot', tin: 'hady' };
+      document.documentElement.dataset.palette = now[s.palette] || s.palette || 'nahar';
       document.documentElement.dataset.text = s.text || 'normal';
     </script>
   </head>

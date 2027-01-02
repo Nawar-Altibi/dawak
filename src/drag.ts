@@ -1,10 +1,5 @@
 import { useEffect, useRef, type PointerEvent, type RefObject } from 'react';
 
-export const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
-export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** A small knock where the phone has one. */
-export const knock = () => { navigator.vibrate?.(8); };
-
 type Axis = 'x' | 'y';
 interface On {
   /** Which ways are open, asked once the finger has shown where it is going. */

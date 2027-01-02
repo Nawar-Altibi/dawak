@@ -1,5 +1,7 @@
-import { ArrowRight, Printer, Share2 } from 'lucide-react';
+import { ChevronRight, Printer, Share2 } from 'lucide-react';
 import { onPhone, usePhone } from '../native';
+import { lookOf, PillPicture } from '../bubble';
+import { goBack } from '../route';
 import { addDays } from '../lib/dates';
 import { planOn, running, tally } from '../lib/doses';
 import { amount, dayMonth, foodHint, fullDay, hours, num, planWords, timesWord, medsOf } from '../lib/words';
@@ -37,13 +39,10 @@ export function Doctor() {
   };
   return (
     <div className="doctor">
-      <header className="page-head no-print">
-        <a className="btn quiet" href="#/log"><ArrowRight aria-hidden />السجل</a>
-        <div className="row"><button type="button" className="btn soft" onClick={() => void share()}><Share2 aria-hidden />ابعتها</button><button type="button" className="btn main" onClick={print}><Printer aria-hidden />اطبعها</button></div>
-      </header>
+      <header className="page-head back no-print"><button type="button" className="round" aria-label="رجوع" onClick={() => goBack('log')}><ChevronRight aria-hidden /></button><h1 className="h1">ورقة للدكتور</h1></header>
+      <div className="foot no-print"><button type="button" className="btn main" onClick={() => void share()}><Share2 aria-hidden />ابعتها</button><button type="button" className="btn soft" onClick={print}><Printer aria-hidden />اطبعها</button></div>
       <article className="paper">
-        <h1>{me?.name === 'أنا' ? 'قائمة الأدوية' : `أدوية ${me?.name}`}</h1>
-        <p>{fullDay(today)} {num(+today.slice(0, 4))}</p>
+        <header><h2 className="h2">{me?.name === 'أنا' ? 'قائمة الأدوية' : `أدوية ${me?.name}`}</h2><p className="s num">{fullDay(today)} {num(+today.slice(0, 4))}</p></header>
         {meds.length ? (
           <table>
             <thead><tr><th>الدوا</th><th>قديش</th><th>إيمتى</th><th>آخر ٣٠ يوم</th></tr></thead>
@@ -55,17 +54,17 @@ export function Doctor() {
                 const p = planOn(m, today)!;
                 return (
                   <tr key={m.id}>
-                    <td><b>{m.name}</b> {m.strength}<small>{m.ingredient}</small>{m.why && <small>لـ: {m.why}</small>}</td>
-                    <td>{doseWords(m, today)}</td>
-                    <td>{planWords(p)}<small>من {dayMonth(m.plans[0].id)}{p.until && ` لـ${dayMonth(p.until)}`}</small></td>
-                    <td>{need ? (times ? `خدته ${timesWord(times)}` : 'ما خدته') : t.due ? <>{num(t.taken)} من {num(t.due)}<small>{t.missed > 0 && `فات ${num(t.missed)}`}{t.missed > 0 && t.skipped > 0 && '، '}{t.skipped > 0 && `تخطّى ${num(t.skipped)}`}</small></> : 'لسا جديد'}</td>
+                    <td className="what"><PillPicture look={lookOf(m)} /><div><b className="h3">{m.name}</b> {m.strength}<small>{m.ingredient}</small>{m.why && <small>لـ: {m.why}</small>}</div></td>
+                    <td data-th="قديش">{doseWords(m, today)}</td>
+                    <td data-th="إيمتى">{planWords(p)}<small>من {dayMonth(m.plans[0].id)}{p.until && ` لـ${dayMonth(p.until)}`}</small></td>
+                    <td data-th="آخر ٣٠ يوم" className="num">{need ? (times ? `خدته ${timesWord(times)}` : 'ما خدته') : t.due ? <>{num(t.taken)} من {num(t.due)}<small>{t.missed > 0 && `فات ${num(t.missed)}`}{t.missed > 0 && t.skipped > 0 && '، '}{t.skipped > 0 && `تخطّى ${num(t.skipped)}`}</small></> : 'لسا جديد'}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         ) : <p>ما في أدوية ماشية هلق.</p>}
-        {meds.some((m) => m.note) && <><h2>ملاحظات</h2><ul>{meds.filter((m) => m.note).map((m) => <li key={m.id}><b>{m.name}:</b> {m.note}</li>)}</ul></>}
+        {meds.some((m) => m.note) && <><h3 className="h3">ملاحظات</h3><ul>{meds.filter((m) => m.note).map((m) => <li key={m.id}><b>{m.name}:</b> {m.note}</li>)}</ul></>}
         <footer>كتبها صاحبها بتطبيق «خدت دواك؟». مو وصفة طبية.</footer>
       </article>
     </div>

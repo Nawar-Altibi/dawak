@@ -1,7 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
-
-const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { OUT as EASE, still } from './motion';
 
 /** What already moves sideways under the finger keeps it: a row, a calendar or a strip says so with touch-action, or it scrolls. */
 function taken(el: Element | null) {
@@ -77,8 +75,8 @@ export function useSwipe(page: RefObject<HTMLElement | null>, tabs: Tabs) {
       if (!g.el) {
         const up = Math.abs(e.clientY - g.y);
         if (Math.hypot(d, up) < 10) return;
-        // Up or down is reading; and a task picked up by a long press is on its way to another day.
-        if (Math.abs(d) < up * 1.3 || !page.current || document.querySelector('.dragging')) { g = null; return; }
+        // Up or down is reading.
+        if (Math.abs(d) < up * 1.3 || !page.current) { g = null; return; }
         g.el = page.current;
       }
       g.v = 0.5 * g.v + (0.5 * (d - g.d)) / Math.max(1, e.timeStamp - g.t);

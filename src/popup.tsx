@@ -16,7 +16,7 @@ export function Popup({ title, onClose, children }: { title: string; onClose: ()
       onClose={(e) => { e.stopPropagation(); leaving.current = window.setTimeout(onClose, 220); }} // or the sheet it was opened from would close too
       onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}
     >
-      <div className="popup-in"><h2 id={id}>{title}</h2>{children(close)}</div>
+      <div className="popup-in"><h2 id={id} className="h1">{title}</h2>{children(close)}</div>
     </dialog>,
     document.body,
   );

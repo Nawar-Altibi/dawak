@@ -1,11 +1,12 @@
 import { Minus, Plus, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import type { ISO } from './types';
-import { knock, useDrag, useKeyboard } from './drag';
-import { Thumb } from './glide';
+import { useDrag, useKeyboard } from './drag';
 import { toISO } from './lib/dates';
 import { num, readNumber } from './lib/words';
+import { knock, still } from './motion';
 import { useUi } from './store';
+import { Thumb } from './thumb';
 
 /** The time, looked at again every few seconds and whenever the app comes back. */
 export function useNow(): { now: number; today: ISO } {
@@ -52,7 +53,7 @@ export function Switch({ on, onChange, label, hint }: { on: boolean; onChange: (
   const id = useId();
   return (
     <div className="switch-row">
-      <div><span id={id}>{label}</span>{hint && <small>{hint}</small>}</div>
+      <div><span id={id} className="t">{label}</span>{hint && <small>{hint}</small>}</div>
       <button type="button" role="switch" className="switch" aria-checked={on} aria-labelledby={id} onClick={() => { knock(); onChange(!on); }}><i /></button>
     </div>
   );
@@ -64,7 +65,7 @@ export function Stepper({ value, step = 1, min = 0, max = 9999, onChange, say, l
   const to = (n: number) => { const v = Math.min(max, Math.max(min, +n.toFixed(2))); if (v !== value) { knock(); onChange(v); } };
   return (
     <div className="stepper" role="group" aria-label={label}>
-      <button type="button" aria-label="أقل" disabled={value <= min} onClick={() => to(value - step)}><Minus aria-hidden /></button>
+      <button type="button" aria-label="أكتر" disabled={value >= max} onClick={() => to(value + step)}><Plus aria-hidden /></button>
       {say ? <output aria-live="polite">{say(value)}</output> : (
         <input
           type="text" inputMode="decimal" autoComplete="off" aria-label={label} value={text ?? num(value)}
@@ -73,7 +74,7 @@ export function Stepper({ value, step = 1, min = 0, max = 9999, onChange, say, l
           onBlur={() => setText(null)}
         />
       )}
-      <button type="button" aria-label="أكتر" disabled={value >= max} onClick={() => to(value + step)}><Plus aria-hidden /></button>
+      <button type="button" aria-label="أقل" disabled={value <= min} onClick={() => to(value - step)}><Minus aria-hidden /></button>
     </div>
   );
 }
@@ -92,7 +93,10 @@ export function Sure({ ask, yes, children, onYes }: { ask: string; yes: string; 
 
 /* ---------- layers ---------- */
 
-export function Sheet({ title, onClose, children, full }: { title: string; onClose: () => void; children: (close: () => void) => ReactNode; full?: boolean }) {
+/** Settles with a little give. */
+const SPRING = 'linear(0, 0.13, 0.39, 0.65, 0.85, 0.97, 1.03, 1.045, 1.035, 1.02, 1.01, 1)';
+
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: (close: () => void) => ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); }, []);
@@ -101,25 +105,40 @@ export function Sheet({ title, onClose, children, full }: { title: string; onClo
   const leaving = useRef(0);
   useEffect(() => () => clearTimeout(leaving.current), []); // or it would take the next sheet with it
   // On a phone the sheet is pulled down by its head, and goes on from where the finger left it.
+  const held = useRef(0);
   const drag = useDrag({
-    can: (axis, way) => axis === 'y' && way === 1 && !matchMedia('(min-width: 640px)').matches,
-    move: (d) => { const s = ref.current!.style; s.transition = 'none'; s.translate = `0 ${Math.max(0, d)}px`; },
+    can: (axis, way) => axis === 'y' && (way === 1 || !!held.current) && !matchMedia('(min-width: 640px)').matches,
+    move: (d) => { const to = held.current + d; ref.current!.style.translate = `0 ${to > 0 ? to : to * 0.12}px`; },
     end: (d, v) => {
       const el = ref.current!;
-      el.style.transition = '';
-      void el.offsetHeight;
+      const at = held.current + d;
+      held.current = 0;
       el.style.translate = '';
-      if (d > 110 || (d > 24 && v > 0.5)) { knock(); close(); }
+      if (d && (at > 110 || (at > 24 && v > 0.5))) {
+        knock();
+        el.style.setProperty('--leave', `${Math.round(Math.min(260, Math.max(120, (el.offsetHeight - at) / Math.max(1.2, v))))}ms`);
+        if (!still()) el.animate({ translate: [`0 ${at}px`, '0 0'] }, { duration: 260, easing: 'ease-out' });
+        close();
+      } else if (!still()) el.animate({ translate: [`0 ${at}px`, '0 0'] }, { duration: 420, easing: SPRING, id: 'back' });
     },
   });
+  const grab = {
+    ...drag,
+    onPointerDown: (e: PointerEvent<HTMLElement>) => {
+      const back = ref.current!.getAnimations().find((a) => a.id === 'back');
+      if (back) { held.current = parseFloat(getComputedStyle(ref.current!).translate.split(' ')[1] ?? '0') || 0; back.cancel(); ref.current!.style.translate = `0 ${held.current}px`; }
+      drag.onPointerDown(e);
+    },
+    onPointerUp: () => { drag.onPointerUp(); if (held.current) { held.current = 0; ref.current!.style.translate = ''; } },
+  };
   return (
     <dialog
-      ref={ref} className={full ? 'sheet full' : 'sheet'} aria-labelledby={id}
+      ref={ref} className="sheet" aria-labelledby={id}
       onClose={() => { leaving.current = window.setTimeout(onClose, 220); }} // lets the way out play
       onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}
     >
       <div className="sheet-in">
-        <header {...drag}><h2 id={id}>{title}</h2><button type="button" className="icon-btn" aria-label="سكّر" onClick={close}><X aria-hidden /></button></header>
+        <header {...grab}><i className="grab" /><h2 id={id} className="h1">{title}</h2><button type="button" className="round" aria-label="سكّر" onClick={close}><X aria-hidden /></button></header>
         {children(close)}
       </div>
     </dialog>
