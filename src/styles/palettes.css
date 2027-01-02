@@ -5,8 +5,8 @@
 
 /* نهار: the colours of the hours themselves */
 :root, [data-palette='nahar'] {
-  --ok: #0f744d; --okt: #ddf5ea; --red: #c0264b; --redt: #ffe0e6;
-  --ground: #f6f5fc; --side: #eceaf7; --sheet: #ffffff; --field: #ebe9f6; --hair: #e3e0f0; --line: #c4bfdb; --ink: #1f1b40; --soft: #5e597f;
+  --ok: #0f744d; --red: #c0264b; --redt: #ffe0e6;
+  --ground: #f6f5fc; --side: #eceaf7; --sheet: #ffffff; --field: #ebe9f6; --line: #c4bfdb; --ink: #1f1b40; --soft: #5e597f;
   --ghost: #f1eff9; --hole: #d3cfe5; --btn: #1f1b42; --onbtn: #fdfdff; --go: #2c2663; --ongo: #fefeff; --hot: #ffd15d; --onhot: #1f1b43;
   --tag: #fffffc; --onday: #1f1b41; --onl: #fcfcff; --m: #ffd05c; --m2: #ffe49e; --mt: #fff3d3; --md: #765000; --n: #82ceff; --n2: #b9e4ff;
   --nt: #e0f2ff; --nd: #0b5585; --e: #ffa186; --e2: #ffc9b7; --et: #ffe8e0; --ed: #92351a; --l: #5a53c2; --l2: #8a85e4; --lt: #e5e3f9; --ld: #423ca2;
@@ -14,7 +14,7 @@
 
 /* بحر: sea foam to deep water */
 [data-palette='bahr'] {
-  --ground: #f1f7fb; --side: #e3eef4; --sheet: #ffffff; --field: #e2edf3; --hair: #d7e5ed; --line: #afc8d6; --ink: #002536; --soft: #406477;
+  --ground: #f1f7fb; --side: #e3eef4; --sheet: #ffffff; --field: #e2edf3; --line: #afc8d6; --ink: #002536; --soft: #406477;
   --ghost: #e9f2f7; --hole: #c2d6e1; --btn: #002636; --onbtn: #fdfdff; --go: #173a78; --ongo: #ffffff; --hot: #8fe9cd; --onhot: #002332;
   --tag: #fffffc; --onday: #002536; --onl: #fcfcff; --m: #a5e8d2; --m2: #cef2e6; --mt: #dff7ef; --md: #226553; --n: #62c6ea; --n2: #a9e0f3;
   --nt: #d5f0f9; --nd: #01627c; --e: #7fa2ff; --e2: #b9ccff; --et: #dce6ff; --ed: #3853a9; --l: #2c4ba8; --l2: #8b9ccf; --lt: #dfe4f2; --ld: #3150aa;
@@ -22,7 +22,7 @@
 
 /* توت: blossom to mulberry */
 [data-palette='toot'] {
-  --ground: #faf4f9; --side: #f3e8f1; --sheet: #ffffff; --field: #f2e7f0; --hair: #ecdde9; --line: #d3bacf; --ink: #331330; --soft: #73526e;
+  --ground: #faf4f9; --side: #f3e8f1; --sheet: #ffffff; --field: #f2e7f0; --line: #d3bacf; --ink: #331330; --soft: #73526e;
   --ghost: #f6edf5; --hole: #dfcbdb; --btn: #351231; --onbtn: #fdfdff; --go: #542269; --ongo: #ffffff; --hot: #ffb3cb; --onhot: #2f132c;
   --tag: #fffffc; --onday: #341330; --onl: #fcfcff; --m: #ffc2d4; --m2: #ffdde7; --mt: #ffe9f0; --md: #7f4c5c; --n: #f58fb8; --n2: #fac1d8;
   --nt: #fce1ec; --nd: #943861; --e: #b98af0; --e2: #d9bff7; --et: #ecdffb; --ed: #6e3f9e; --l: #6a2f86; --l2: #ad8dbc; --lt: #e9e0ed; --ld: #773c94;
@@ -30,7 +30,7 @@
 
 /* هادي: dust and slate, for quiet eyes */
 [data-palette='hady'] {
-  --ground: #f7f6f3; --side: #eeece7; --sheet: #ffffff; --field: #edebe6; --hair: #e5e2dc; --line: #c8c3b9; --ink: #272113; --soft: #655e50;
+  --ground: #f7f6f3; --side: #eeece7; --sheet: #ffffff; --field: #edebe6; --line: #c8c3b9; --ink: #272113; --soft: #655e50;
   --ghost: #f2f0ed; --hole: #d6d2ca; --btn: #282112; --onbtn: #fdfdff; --go: #3c4560; --ongo: #ffffff; --hot: #ebd9a6; --onhot: #241e13;
   --tag: #fffffc; --onday: #272113; --onl: #fcfcff; --m: #e9ddbe; --m2: #f3ecdb; --mt: #f7f3e8; --md: #645a3f; --n: #bfd6cf; --n2: #dce8e5;
   --nt: #eef4f2; --nd: #4c605a; --e: #d9b8a6; --e2: #ead8ce; --et: #f5ece7; --ed: #735646; --l: #5d6785; --l2: #a6abbc; --lt: #e7e8ed; --ld: #4d5774;
@@ -38,7 +38,7 @@
 
 /* عنبر: honey to the brown of a medicine bottle */
 [data-palette='amber'] {
-  --ground: #fcf5ed; --side: #f6eadb; --sheet: #ffffff; --field: #f5e9da; --hair: #efe0ce; --line: #d9be9e; --ink: #311c00; --soft: #7b5725;
+  --ground: #fcf5ed; --side: #f6eadb; --sheet: #ffffff; --field: #f5e9da; --line: #d9be9e; --ink: #311c00; --soft: #7b5725;
   --ghost: #f9efe4; --hole: #e4cfb6; --btn: #311d00; --onbtn: #fdfdff; --go: #5f3212; --ongo: #ffffff; --hot: #ffcb52; --onhot: #2e1a00;
   --tag: #fffffc; --onday: #321c00; --onl: #fcfcff; --m: #ffdd8c; --m2: #ffecc0; --mt: #fff3d6; --md: #715703; --n: #f6b24c; --n2: #fad59d;
   --nt: #fdeacf; --nd: #7f5300; --e: #e58c5e; --e2: #f1c0a6; --et: #f8e0d4; --ed: #914008; --l: #74401d; --l2: #b39683; --lt: #eae2dd; --ld: #7e4926;
@@ -46,44 +46,44 @@
 
 /* كوبالت: the blue card of the first version, with its yellow */
 [data-palette='kobalt'] {
-  --ground: #f1f8f5; --side: #e2f0eb; --sheet: #ffffff; --field: #e1efea; --hair: #d6e7e1; --line: #adcbc1; --ink: #161d43; --soft: #525d83;
+  --ground: #f1f8f5; --side: #e2f0eb; --sheet: #ffffff; --field: #e1efea; --line: #adcbc1; --ink: #161d43; --soft: #525d83;
   --ghost: #e9f3f0; --hole: #c1d9d0; --btn: #161d45; --onbtn: #fdfdff; --go: #2138b8; --ongo: #ffffff; --hot: #ffd45a; --onhot: #161d39;
   --tag: #fffffc; --onday: #161d44; --onl: #fcfcff; --m: #ffd45a; --m2: #ffe7a4; --mt: #fff0c4; --md: #735a01; --n: #9fdcc4; --n2: #caecdf;
   --nt: #e5f6ef; --nd: #296551; --e: #93a9ff; --e2: #c4d0ff; --et: #e2e8ff; --ed: #4353a1; --l: #2138b8; --l2: #8592d8; --lt: #dee1f4; --ld: #344faa;
 }
 :root[data-theme='dark'], [data-theme='dark'] [data-palette='nahar'] {
-  --ok: #63d6a3; --okt: #17352f; --red: #ff93a8; --redt: #411d33;
-  --ground: #100e22; --side: #17142d; --sheet: #1c1936; --field: #282447; --hair: #2b274b; --line: #534d7e; --ink: #f3f1fe; --soft: #aba5ce;
+  --ok: #63d6a3; --red: #ff93a8; --redt: #411d33;
+  --ground: #100e22; --side: #17142d; --sheet: #1c1936; --field: #282447; --line: #534d7e; --ink: #f3f1fe; --soft: #aba5ce;
   --ghost: #1a1732; --hole: #3d3863; --btn: #1f1b42; --onbtn: #fdfdff; --go: #ffd25e; --ongo: #1f1b44; --hot: #ffd35f; --onhot: #1f1b43;
   --tag: #fffffc; --onday: #1f1b41; --onl: #fcfcff; --m: #f2be48; --m2: #f8d98c; --mt: #2d2724; --md: #ffd981; --n: #6bbdf2; --n2: #a3d8fa;
   --nt: #182a41; --nd: #9bd7ff; --e: #f28e71; --e2: #f8b8a3; --et: #36212f; --ed: #ffb9a4; --l: #6a63d8; --l2: #9893ee; --lt: #27224f; --ld: #bfbaff;
 }
 :root[data-theme='dark'][data-palette='bahr'], [data-theme='dark'] [data-palette='bahr'] {
-  --ground: #01141e; --side: #011b28; --sheet: #012130; --field: #052e40; --hair: #083143; --line: #295b74; --ink: #eaf5fb; --soft: #8cb1c6;
+  --ground: #01141e; --side: #011b28; --sheet: #012130; --field: #052e40; --line: #295b74; --ink: #eaf5fb; --soft: #8cb1c6;
   --ghost: #011f2c; --hole: #15445a; --btn: #002636; --onbtn: #fdfdff; --go: #8fe9cd; --ongo: #002332; --hot: #8fe9cd; --onhot: #002332;
   --tag: #fffffc; --onday: #002536; --onl: #fcfcff; --m: #97d9c4; --m2: #c6eadf; --mt: #1b353a; --md: #8cceb8; --n: #53b7db; --n2: #a0d7eb;
   --nt: #0f303e; --nd: #62c6ea; --e: #7294f0; --e2: #b1c4f7; --et: #142a42; --ed: #98b5fe; --l: #3b5dbd; --l2: #93a6db; --lt: #152d54; --ld: #9cb9fe;
 }
 :root[data-theme='dark'][data-palette='toot'], [data-theme='dark'] [data-palette='toot'] {
-  --ground: #1b0a19; --side: #250f22; --sheet: #2c1329; --field: #3b1d37; --hair: #3f203b; --line: #6e4468; --ink: #faeff8; --soft: #c29ebc;
+  --ground: #1b0a19; --side: #250f22; --sheet: #2c1329; --field: #3b1d37; --line: #6e4468; --ink: #faeff8; --soft: #c29ebc;
   --ghost: #291126; --hole: #552f50; --btn: #351231; --onbtn: #fdfdff; --go: #ffb3cb; --ongo: #2f132c; --hot: #ffb3cb; --onhot: #2f132c;
   --tag: #fffffc; --onday: #341330; --onl: #fcfcff; --m: #f0b4c5; --m2: #f7d6df; --mt: #3f2736; --md: #e6abbc; --n: #e581aa; --n2: #f1bad0;
   --nt: #3d1e32; --nd: #f39dbe; --e: #ab7ce1; --e2: #d1b7ef; --et: #331d3b; --ed: #c3a3ed; --l: #7c409a; --l2: #b796c7; --lt: #3c1c45; --ld: #d3a6ed;
 }
 :root[data-theme='dark'][data-palette='hady'], [data-theme='dark'] [data-palette='hady'] {
-  --ground: #141109; --side: #1c180e; --sheet: #221d12; --field: #2f291c; --hair: #322c1f; --line: #5c5442; --ink: #f5f3ee; --soft: #b2aa9c;
+  --ground: #141109; --side: #1c180e; --sheet: #221d12; --field: #2f291c; --line: #5c5442; --ink: #f5f3ee; --soft: #b2aa9c;
   --ghost: #201b11; --hole: #463e2e; --btn: #282112; --onbtn: #fdfdff; --go: #ebd9a6; --ongo: #241e13; --hot: #ebd9a6; --onhot: #241e13;
   --tag: #fffffc; --onday: #272113; --onl: #fcfcff; --m: #daceb0; --m2: #ebe4d4; --mt: #363125; --md: #ccc0a2; --n: #b1c7c1; --n2: #d4e0dd;
   --nt: #2f3028; --nd: #adc4bd; --e: #caaa98; --e2: #e2d0c6; --et: #332b21; --ed: #d4b3a1; --l: #626d8c; --l2: #a9afc0; --lt: #2f3036; --ld: #b1bdde;
 }
 :root[data-theme='dark'][data-palette='amber'], [data-theme='dark'] [data-palette='amber'] {
-  --ground: #1c0d00; --side: #251400; --sheet: #2c1900; --field: #3c2400; --hair: #402600; --line: #754a02; --ink: #fdf1e2; --soft: #cba373;
+  --ground: #1c0d00; --side: #251400; --sheet: #2c1900; --field: #3c2400; --line: #754a02; --ink: #fdf1e2; --soft: #cba373;
   --ghost: #291700; --hole: #583700; --btn: #311d00; --onbtn: #fdfdff; --go: #ffcb52; --ongo: #2e1a00; --hot: #ffcb52; --onhot: #2e1a00;
   --tag: #fffffc; --onday: #321c00; --onl: #fcfcff; --m: #f0ce7e; --m2: #f7e4b8; --mt: #402e15; --md: #debd6c; --n: #e7a43b; --n2: #f2cd93;
   --nt: #3f270a; --nd: #e5b066; --e: #d67e50; --e2: #e8b89f; --et: #3c200e; --ed: #f1a179; --l: #87502d; --l2: #bd9f8b; --lt: #40240f; --ld: #e8ab87;
 }
 :root[data-theme='dark'][data-palette='kobalt'], [data-theme='dark'] [data-palette='kobalt'] {
-  --ground: #00160f; --side: #001e16; --sheet: #00251b; --field: #003227; --hair: #003629; --line: #216150; --ink: #eff3fe; --soft: #9da9d2;
+  --ground: #00160f; --side: #001e16; --sheet: #00251b; --field: #003227; --line: #216150; --ink: #eff3fe; --soft: #9da9d2;
   --ghost: #002219; --hole: #0c4a3b; --btn: #161d45; --onbtn: #fdfdff; --go: #ffd45a; --ongo: #161d39; --hot: #ffd45a; --onhot: #161d39;
   --tag: #fffffc; --onday: #161d44; --onl: #fcfcff; --m: #f0c549; --m2: #f7df9b; --mt: #293419; --md: #ddbe69; --n: #91cdb6; --n2: #c3e3d7;
   --nt: #19352b; --nd: #8dcab2; --e: #869bf0; --e2: #bcc8f7; --et: #172d35; --ed: #9fb3fe; --l: #2e4bcf; --l2: #8c9ce5; --lt: #102850; --ld: #99b5fe;

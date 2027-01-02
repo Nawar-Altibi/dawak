@@ -4,7 +4,7 @@
   .side { --gr: var(--side); background: var(--side); padding: 28px 26px 26px; overflow: hidden auto; scrollbar-width: none; }
   .side .strip-room { --room: calc(100dvh - 28px - 48px - 46px - 26px - var(--less)); }
   .side .seg.open { --h: clamp(18.5rem, calc(var(--room) - var(--need-h) - (var(--of) - 1) * var(--band)), 29.375rem); }
-  .side .today-head { padding-inline: 0; } .side .people button:not([aria-pressed='true']) { background: var(--sheet); } .side .people { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+  .side .today-head { padding-inline: 0; } .side .people button:not([aria-pressed='true']) { background: var(--sheet); } .side .people { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; mask: none; }
   .side .today-line { padding-inline: 4px; min-height: 46px; }
   .seg[data-n='3'] { --z: clamp(84px, calc(var(--h) - 13.9rem), 118px); } .seg[data-n='4'] { --z: 82px; }
   .beside { display: flex; flex-direction: column; min-width: 0; min-height: 0; --pad: 48px; }
@@ -49,7 +49,7 @@
   .halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
   .desk-form .halves { grid-template-columns: minmax(0, 1fr) 380px; gap: 44px; } .desk-form .halves > div { display: grid; gap: 20px; min-width: 0; }
   .who-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: start; } .who-row .preview .bub { --z: 132px; }
-  .desk-form .shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; } .desk-form .shapes button { width: auto; }
+  .desk-form .shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; mask: none; } .desk-form .shapes button { width: auto; }
   .desk-form .tile { min-height: 132px; } .desk-form .box { margin-inline: 0; } .desk-form .ask { gap: 18px; } .desk-form .stepper { justify-content: flex-start; }
 
   .desk .log { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 30px 56px; align-items: start; } .desk .log > .page-head { grid-column: 1 / -1; margin-bottom: -14px; }

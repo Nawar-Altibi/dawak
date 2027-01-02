@@ -62,7 +62,7 @@ export function Meds({ chosen, wide }: { chosen?: string; wide?: boolean }) {
                         <span className="title"><b className="h3">{m.name}</b>{m.strength && <span className="s dim num">{m.strength}</span>}</span>
                         {on ? <Times m={m} today={today} /> : <span className="s dim">{p.until && p.until < today ? `خلص ${dayMonth(p.until)}` : 'وقّفته'}</span>}
                       </span>
-                      {n !== null && <span className="lasts" data-low={n <= settings.warn || undefined} aria-label={n ? `العلبة بتكفي ${days(n)}` : left ? 'ما بيكفوا اليوم' : 'العلبة فاضية'}><b className="h2 num">{num(n)}</b><span className="xs">{n > 2 && n < 11 ? 'أيام' : 'يوم'}</span></span>}
+                      {n !== null && <span className="lasts" data-low={n <= settings.warn || undefined} aria-label={n ? `العلبة بتكفي ${days(n)}` : left ? 'ما بيكفوا اليوم' : 'العلبة فاضية'}>{n ? <><b className="h2 num">{num(n)}</b><span className="xs">{n > 2 && n < 11 ? 'أيام' : 'يوم'}</span></> : <b className="ss">{left ? 'ما بيكفي' : 'فاضية'}</b>}</span>}
                     </button>
                   </li>
                 );

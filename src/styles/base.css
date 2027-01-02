@@ -2,7 +2,7 @@
 :root {
   --f: 'Readex Pro Variable', system-ui, sans-serif;
   --f-big: 'Alexandria Variable', var(--f);
-  --out: cubic-bezier(0.23, 1, 0.32, 1); --slide: cubic-bezier(0.3, 0.9, 0.3, 1); --bounce: cubic-bezier(0.34, 1.5, 0.5, 1); --press: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --out: cubic-bezier(0.23, 1, 0.32, 1); --bounce: cubic-bezier(0.34, 1.5, 0.5, 1); --press: cubic-bezier(0.3, 1.6, 0.5, 1);
   --mist: #ffffff73; --veil: #130f3299; --gr: var(--ground);
   --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
