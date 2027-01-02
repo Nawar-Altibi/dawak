@@ -20,11 +20,14 @@ const trail: string[] = typeof location === 'undefined' ? [] : [location.hash ||
 export const swap = (page: Page, arg = '') => { trail[trail.length - 1] = hashOf(page, arg); location.replace(hashOf(page, arg)); };
 
 export type Way = 'on' | 'back' | 'over';
+let last: Way = 'on';
+/** How the page that is open was come to. */
+export const lastWay = () => last;
 function walked(): Way {
   const now = location.hash || '#/';
-  if (trail.at(-2) === now) { trail.pop(); return 'back'; }
+  if (trail.at(-2) === now) { trail.pop(); return (last = 'back'); }
   if (trail.at(-1) !== now) trail.push(now);
-  return 'on';
+  return (last = 'on');
 }
 /** Back to the page this one was opened from, or to `home` when it was the first. */
 export const goBack = (home: Page) => { if (trail.length > 1) history.back(); else swap(home); };

@@ -13,7 +13,7 @@ import { amount, clock, dayMonth, days as daysWord, FOODS, FORMS, hours, num, pl
 import { useKeyboard } from '../drag';
 import { knock, OUT, still } from '../motion';
 import { PAINT_IDS, PAINTS } from '../paint';
-import { go, goBack, leave } from '../route';
+import { go, goBack, lastWay, leave } from '../route';
 import { newId, toast, undoable, usePerson, useStore, useUi, withPlan } from '../store';
 import { PART_CLASS } from '../strip';
 import { Choice, Field, Stepper, Switch } from '../ui';
@@ -53,24 +53,38 @@ const Bad = ({ children }: { children: ReactNode }) => <p className="note bad-no
 
 /** A new medicine, or one being changed. On the phone one question a page, and the pill takes shape as they are answered; on a
     laptop it is all on one page, and shows in today's strip beside it. */
+/* A reminder pressed in the middle of writing opens today. What was written waits here for the way back. Going back out of the
+   form by hand throws it away. */
+let kept: { id?: string; m: Med; plan: Plan; have: number | null; time: number } | null = null;
+
 export function MedForm({ id, at, wide }: { id?: string; at: number; wide: boolean }) {
   const { meds, log, people, settings, saveMed } = useStore();
   const me = usePerson();
   const today = toISO(new Date());
   const [old] = useState(() => meds.find((m) => m.id === id));
-  const [m, setM] = useState<Med>(() => old ?? fresh(me?.id ?? ''));
+  const [wrote] = useState(() => (kept && kept.id === id && Date.now() - kept.time < 1_800_000 ? kept : null));
+  const [m, setM] = useState<Med>(() => wrote?.m ?? old ?? fresh(me?.id ?? ''));
   const before = old && (planOn(old, today) ?? old.plans[0]);
   const [plan, setPlan] = useState<Plan>(() => {
+    if (wrote) return wrote.plan;
     if (!before) return m.plans[0];
     if (before.kind !== 'off') return before;
     return { ...([...old!.plans].reverse().find((p) => p.kind !== 'off') ?? before), id: today, until: undefined };
   });
   const [page, setPage] = useState(2); // when changing one, the pages are beside each other, and its times come first
   const [asked, setAsked] = useState(false); // pressed «next» with something missing
-  const [have, setHave] = useState<number | null>(() => (old ? leftIn(old, log) : null));
+  const [have, setHave] = useState<number | null>(() => (wrote ? wrote.have : old ? leftIn(old, log) : null));
   const top = useRef<HTMLFormElement>(null);
   const hero = useRef<HTMLDivElement>(null);
   useKeyboard(top, !wide);
+  const saved = useRef(false);
+  const written = useRef({ m, plan, have });
+  useEffect(() => { written.current = { m, plan, have }; });
+  useEffect(() => {
+    kept = null;
+    const was = written.current;
+    return () => { const is = written.current; if (!saved.current && lastWay() === 'on' && (is.m !== was.m || is.plan !== was.plan || is.have !== was.have || wrote)) kept = { id, ...is, time: Date.now() }; };
+  }, [id, wrote]);
   const set = (x: Partial<Med>) => setM((o) => ({ ...o, ...x }));
   const put = (x: Partial<Plan>) => setPlan((o) => ({ ...o, ...x }));
   const unit = UNITS[m.unit];
@@ -159,6 +173,7 @@ export function MedForm({ id, at, wide }: { id?: string; at: number; wide: boole
     const stock = have === null ? null : old && have === leftIn(old, log) ? old.stock : { have, at: Date.now() };
     const med: Med = { ...m, name: m.name.trim(), ingredient: m.ingredient.trim(), strength: m.strength.trim(), why: m.why.trim(), note: m.note.trim(), c2: FORMS[m.form].two ? m.c2 : m.c1, plans, stock };
     useUi.setState({ draft: null });
+    saved.current = true;
     if (old) { undoable('انحفظ التعديل', () => saveMed(med)); goBack('meds'); return; }
     saveMed(med);
     arrives(med.id);

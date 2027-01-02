@@ -253,9 +253,9 @@ nav a[aria-current] { color: var(--ink); }
 /* ---------- the log ---------- */
 .log { display: grid; gap: 30px; min-width: 0; } .log > * { min-width: 0; } .log > .page-head { margin-bottom: -22px; }
 .month header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.month ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.month ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 0; margin-inline: -4px; }
 .dow { text-align: center; color: var(--soft); white-space: nowrap; font-size: min(0.75rem, 2.9vw); }
-.month li button { display: grid; justify-items: center; gap: 3px; width: 100%; border-radius: 14px; }
+.month li button { display: grid; justify-items: center; gap: 3px; width: 100%; padding-inline: 4px; border-radius: 14px; }
 .month li .num { padding: 0 8px; border-radius: 9px; color: var(--soft); }
 .month [aria-pressed='true'] .num { background: var(--field); color: var(--ink); }
 .month [aria-current] .num { background: var(--ink); color: var(--ground); }

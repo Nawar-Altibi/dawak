@@ -27,8 +27,7 @@
   .pak-cell { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 6px; min-width: 0; padding-inline: 4px; border-radius: 22px; background: var(--pt); --z: min(var(--cell), 88%); }
   .pak-cell[data-now] { background: var(--p); } .pak-cell[data-now] .disc { background: var(--p2); }
   .pak-cell[data-n='2'] { --cell: 48px; } .pak-cell:is([data-n='3'], [data-n='4']) { --cell: 40px; } .pak-cell[data-n='5'] { --cell: 30px; }
-  .pak-cell > * { width: var(--z); --z: 100%; } .pak-cell[data-n='0'] { background: var(--ghost); }
-  .pak-cell > * { width: min(var(--cell), 88%); }
+  .pak-cell > * { --z: 100%; position: relative; width: min(var(--cell), 88%); } .pak-cell > .push::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; } .pak-cell[data-n='0'] { background: var(--ghost); }
   .key { margin-top: 20px; gap: 8px 20px; } .key .bub { --z: 24px; } .key .ring { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--red); } .key .end { margin-inline-start: auto; }
   .desk .nothing { min-height: 70vh; } .desk .nothing .bub { --z: 210px; }
 
