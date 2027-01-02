@@ -37,7 +37,7 @@ svg { width: 1.375rem; height: 1.375rem; flex: none; stroke-width: 1.9; }
 [hidden] { display: none !important; }
 
 /* Type. Alexandria says it, Readex Pro explains it. */
-.n2, .d0, .h0, .h1, .h2, .h3 { font-family: var(--f-big); font-weight: 700; overflow-wrap: anywhere; }
+.n2, .d0, .h0, .h1, .h2, .h3 { font-family: var(--f-big); font-weight: 700; overflow-wrap: break-word; min-width: 0; }
 .n2 { font-size: 3.25rem; line-height: 1.16; }
 .d0 { font-size: 2.25rem; line-height: 1.28; }
 .h0 { font-size: 1.875rem; line-height: 1.34; text-wrap: balance; }

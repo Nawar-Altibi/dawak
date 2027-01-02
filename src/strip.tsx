@@ -81,11 +81,13 @@ function Wide({ g, now, first, held, isToday, lead, onShut, draft }: { g: Group;
   const q = read(g, now);
   const n = g.doses.length;
   const many = (k: number, a: string, b: string) => (k > 1 ? a : b);
+  // A long name needs a wide column: a medicine's name is never broken in the middle if that can be helped.
+  const cols = n > 3 && g.doses.some((d) => d.med.name.split(/\s/).some((w) => w.length > 10)) ? 3 : 4;
   const main = g.part === 'night' ? 'btn tagged' : 'btn inv';
   const say = held ? '' : note(g, now, lead);
   const head = <><span className="when"><b className="d0">{PART_NAMES[g.part]}</b><span className="h2 num">{clock(g.t)}</span></span>{say && <span className="chip ss num">{say}</span>}</>;
   return (
-    <section className={`seg open ${PART_CLASS[g.part]}`} data-seg={g.t} data-n={Math.min(n, 4)} style={{ '--rows': Math.ceil(n / 4) } as CSSProperties} aria-label={`${PART_NAMES[g.part]} ${clock(g.t)}`}>
+    <section className={`seg open ${PART_CLASS[g.part]}`} data-seg={g.t} data-n={Math.min(n, 4)} data-long={(n > 3 && cols === 3) || undefined} style={{ '--rows': Math.ceil(n / cols) } as CSSProperties} aria-label={`${PART_NAMES[g.part]} ${clock(g.t)}`}>
       {!first && <Joint />}
       {onShut ? <button type="button" className="top" aria-expanded onClick={onShut}>{head}</button> : <header className="top">{head}</header>}
       <ul className="cells">{g.doses.map((d, i) => <Cell key={d.key} d={d} s={q.s[i]} draft={d.med.id === draft} />)}</ul>

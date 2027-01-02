@@ -48,7 +48,7 @@ export function Setup({ page, allowed, ask }: { page: Page; allowed: Allowed | n
   const yes = page === 'allow' && !!allowed?.notify;
   useEffect(() => { if (yes) start(2); }, [yes]);
 
-  if (page === 'allow') return (
+  if (page === 'allow' && onPhone) return (
     <div className="hello who">
       <Back />
       <div className="rings pe"><i className="halo" /><Bubble look={DEMO[1]} /></div>

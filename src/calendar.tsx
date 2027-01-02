@@ -53,7 +53,7 @@ function Calendar({ value, start, min, onPick, close }: { value?: ISO; start: IS
           ))}
         </ol>
       </div>
-      <div className="row"><button type="button" className="btn soft" onClick={close}>رجوع</button><button type="button" className="btn main" disabled={!last} onClick={() => { if (last !== value) onPick(last!); close(); }}>تمام</button></div>
+      <div className="row"><button type="button" className="btn main f1" disabled={!last} onClick={() => { if (last !== value) onPick(last!); close(); }}>تمام</button><button type="button" className="btn soft" onClick={close}>رجوع</button></div>
     </>
   );
 }

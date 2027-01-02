@@ -10,6 +10,7 @@ import { goneBy, leftIn, planOn, twin } from '../lib/doses';
 import { knownAs, suggest } from '../lib/known';
 import { clean, eq } from '../lib/sync';
 import { amount, clock, dayMonth, days as daysWord, FOODS, FORMS, hours, num, planWords, toWhom, UNITS } from '../lib/words';
+import { useKeyboard } from '../drag';
 import { knock, OUT, still } from '../motion';
 import { PAINT_IDS, PAINTS } from '../paint';
 import { go, goBack, leave } from '../route';
@@ -69,6 +70,7 @@ export function MedForm({ id, at, wide }: { id?: string; at: number; wide: boole
   const [have, setHave] = useState<number | null>(() => (old ? leftIn(old, log) : null));
   const top = useRef<HTMLFormElement>(null);
   const hero = useRef<HTMLDivElement>(null);
+  useKeyboard(top, !wide);
   const set = (x: Partial<Med>) => setM((o) => ({ ...o, ...x }));
   const put = (x: Partial<Plan>) => setPlan((o) => ({ ...o, ...x }));
   const unit = UNITS[m.unit];
@@ -215,7 +217,7 @@ export function MedForm({ id, at, wide }: { id?: string; at: number; wide: boole
         </>
       ) : (
         <>
-          <fieldset><legend className="h3">قديش كل مرة؟</legend>
+          <fieldset><legend className="h3">{plan.slots.length ? 'قديش كل مرة؟' : 'أي ساعة؟'}</legend>
             <ul className="slots">
               {plan.slots.map((s, i) => (
                 <li key={s.t}>

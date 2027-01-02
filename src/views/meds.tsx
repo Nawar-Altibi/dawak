@@ -40,7 +40,7 @@ export function Meds({ chosen, wide }: { chosen?: string; wide?: boolean }) {
   ] as const;
   const open = wide ? meds.find((m) => m.id === chosen) ?? groups.flatMap(([, l]) => l)[0] : undefined;
   return (
-    <div className="meds" data-two={!!open || undefined}>
+    <div className="meds" data-two={!!open || undefined} data-chosen={(!!open && open.id === chosen) || undefined}>
       <header className="page-head"><h1 className="h0">{medsOf(me?.name)}</h1><button type="button" className="btn main sm" onClick={() => openForm()}><Plus aria-hidden />ضيف دوا</button></header>
       {!meds.length && <p className="b dim">ما في شي لسا. ضيف أول دوا، وبيطلع بظرف اليوم لحاله.</p>}
       <div className="shelf">
@@ -124,7 +124,7 @@ export function MedPage({ m, beside }: { m: Med; beside?: boolean }) {
   return (
     <article className={`med-page ${colourOf(m, today)}`} data-beside={beside || undefined}>
       <div className="stage">
-        {!beside && <button type="button" className="round" aria-label="رجوع" onClick={() => goBack('meds')}><ChevronRight aria-hidden /></button>}
+        <button type="button" className="round" data-narrow={beside || undefined} aria-label="رجوع" onClick={() => goBack('meds')}><ChevronRight aria-hidden /></button>
         <div ref={hero} className="hero"><Bubble look={lookOf(m, plan.slots[0]?.n)} state={on ? 'in' : 'off'} /></div>
       </div>
       <header>
