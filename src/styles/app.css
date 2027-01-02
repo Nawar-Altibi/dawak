@@ -268,6 +268,9 @@ nav a[aria-current] { color: var(--ink); }
 .sum { display: grid; gap: 18px; }
 .bars { display: grid; gap: 16px; } .bars li { display: grid; gap: 6px; }
 .each ul { display: grid; gap: 18px; margin-top: 12px; }
+/* What is below the screen is laid out when it comes near: opening the log stays quick. */
+.each > ul > li { content-visibility: auto; contain-intrinsic-size: auto 70px; }
+.each button:focus-visible { outline-offset: -3px; }
 .each button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; } .each button b { flex: 1; min-width: 0; }
 .each .bub { --z: 40px; } .each .days { gap: 2px; margin-top: 4px; } .each .days li { height: 18px; border-radius: 4px; }
 

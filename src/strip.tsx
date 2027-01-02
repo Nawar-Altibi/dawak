@@ -146,9 +146,9 @@ function useFolds(box: RefObject<HTMLDivElement | null>, open: string | null) {
     glide(outer, foot);
     glide(inner, -foot);
     for (const s of segs) {
-      if (s.dataset.seg !== open) { if (s.dataset.seg === old.open) s.querySelector('.band')?.animate({ opacity: [0, 1] }, { duration: 260, delay: 140, fill: 'backwards' }); continue; }
-      s.querySelectorAll('.push').forEach((b, i) => b.animate([{ transform: 'scale(0.45)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 60 + i * 45, easing: BOUNCE, fill: 'backwards' }));
-      s.querySelectorAll('.top, .tag, .do').forEach((e) => e.animate({ opacity: [0, 1] }, { duration: 220, delay: 90, fill: 'backwards' }));
+      if (s.dataset.seg !== open) { if (s.dataset.seg === old.open) s.querySelector('.band')?.animate({ opacity: [0, 1] }, { duration: 240, delay: 70, fill: 'backwards' }); continue; }
+      s.querySelectorAll('.push').forEach((b, i) => b.animate([{ transform: 'scale(0.45)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, delay: 20 + i * 40, easing: BOUNCE, fill: 'backwards' }));
+      s.querySelectorAll('.top, .tag, .do').forEach((e) => e.animate({ opacity: [0, 1] }, { duration: 200, delay: 40, fill: 'backwards' }));
     }
   });
 }
